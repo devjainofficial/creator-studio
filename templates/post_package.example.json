@@ -1,0 +1,17 @@
+{
+  "id": "ep002",
+  "title": "Short internal working title",
+  "instagram": {
+    "caption": "Curiosity hook line.\n\n2 crisp proof lines.\n\nComment KEYWORD for the link.",
+    "hashtags": ["#AI", "#CodingIndia", "#TechReels"],
+    "share_to_feed": true
+  },
+  "youtube": {
+    "title": "Punchy Title Under 70 Chars #Shorts",
+    "description": "Natural 2-3 sentence summary with search keywords.\n\n#Shorts #AI #Tech",
+    "tags": ["ai tools", "reels editing", "tech india"],
+    "category_id": "28",
+    "privacy_status": "private",
+    "pinned_comment": "Question that sparks real replies?"
+  }
+}

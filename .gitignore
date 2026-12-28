@@ -1,0 +1,31 @@
+# Secrets & OAuth
+.env
+.env.*
+!.env.example
+client_secret*.json
+token*.json
+*.pem
+*.key
+
+# Heavy media (keep privately in Google Drive!)
+*.mp4
+*.mov
+*.mkv
+*.webm
+*.wav
+*.m4a
+*.aac
+!docs/assets/*.jpg
+!docs/assets/*.png
+
+# Local work caches
+__pycache__/
+*.pyc
+node_modules/
+work/
+inbox/
+outputs/
+tmp/
+.DS_Store
+drive_config.json
+processed_ids.json

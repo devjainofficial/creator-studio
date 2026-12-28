@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "channel": {
+    "name": "Creator Studio",
+    "language": "Hinglish (Roman) + English tech terms",
+    "audience": "Indian creators, developers & AI builders",
+    "default_reference": "01_dark_terminal_bento",
+    "drive_links": {
+      "inbox": "https://drive.google.com/drive/folders/1rHM6b8y9fPXNHKIAFBAn3Ds1NOSFAlj5",
+      "exports": "https://drive.google.com/drive/folders/1er1P7783x5Tfhr7DMGpWnCB-rcMiq9eO",
+      "scripts": "https://drive.google.com/drive/folders/1PmUG3VzPEwNQPpGtrBtZbrn0W_f14YTt",
+      "references": "https://drive.google.com/drive/folders/1W9X7lPHroovIR5_g037c1jhBCMTkuD5W"
+    },
+    "publishing_mode": "Option A (1-tap copy) + Option B (YT/IG API scripts ready)"
+  },
+  "updated_at": "2026-12-28",
+  "episodes": [
+    {
+      "id": "ep001",
+      "title": "4 Ghante ki Reel Editing = ₹0 Auto AI Pipeline",
+      "pillar": "AI Workflows",
+      "stage": "READY",
+      "duration": "23.5s",
+      "reference": "01_dark_terminal_bento",
+      "raw_removed": "17.1s (5 retakes + dead air)",
+      "created_at": "2026-12-28",
+      "hooks": [
+        "Most creators waste 4 hours on 1 reel (Pain-Number · IG/YT)",
+        "Maine Premiere aur CapCut dono band kar diye (Contrarian · IG)",
+        "Messy raw video drop karo — ₹0 mein animated reel (Proof · YT)"
+      ],
+      "script": [
+        {"t": "00:00–04:39", "line": "Zyada tar creators ek 30-second reel edit karne mein chaar ghante laga dete hain.", "cue": "Act 1: Full-bleed + orbital rings behind hair + '4 hours just to / edit one reel?' → stacked '30-SEC REEL / 4 HOURS GONE'"},
+        {"t": "04:39–06:04", "line": "Maine woh bilkul band kar diya.", "cue": "Hard cut → Dark Bento 'No More' + stalled manual progress bar + 4.0h vs 0 min"},
+        {"t": "06:04–12:05", "line": "Ab main sirf apne phone par ek raw take record karta hoon — pauses aur mistakes ke saath.", "cue": "Chapter 'Raw Take': dot-wave envelope + SEG_01–06 audit log (5 retakes flagged CUT ✗)"},
+        {"t": "12:05–19:46", "line": "Google Drive mein drop karte hi mera AI silence kaat deta hai, face track karta hai, aur mere sar ke peeche animations laga deta hai.", "cue": "Chapter 'Auto Edit': AI Editor particle sphere + 4 nodes + red dead-air barrier"},
+        {"t": "19:46–22:01", "line": "Zero apps. Zero timeline. Zero rupaye.", "cue": "Chapter 'Zero Cost': 01 ZERO APPS · 02 ZERO TIMELINE · 03 ZERO RUPAYE (₹0)"},
+        {"t": "22:01–23:52", "line": "Setup chahiye toh follow karo.", "cue": "Chapter 'Get Setup': pulsing dashed emerald 'FOLLOW FOR THE SETUP →' banner"}
+      ],
+      "instagram": {
+        "caption": "4 ghante ki reel editing? Maine bilkul band kar diya.\n\nSirf ek messy phone take Google Drive mein drop karta hoon — pauses aur 5 retakes ke saath.\nAI khud silence kaat deta hai (-17.1s), face track karta hai, aur dark-mode animations laga deta hai.\n\nZero apps. Zero timeline. ₹0.\n\nComment \"SETUP\" agar exact pipeline chahiye 👇",
+        "hashtags": ["#AIWorkflow", "#VideoEditingIndia", "#CodingReels", "#ContentCreatorIndia", "#AITools"]
+      },
+      "youtube": {
+        "title": "I Stopped Editing Reels Manually — ₹0 AI Pipeline #Shorts",
+        "description": "Ek 30-second reel edit karne mein 4 ghante kyun lagana? Drop one raw take (with pauses & mistakes) in Google Drive and let an open-source AI pipeline cut silences, track your face, and render dark-mode animations at ₹0 cost.\n\nComment SETUP if you want the full breakdown.\n\n#Shorts #AI #VideoEditing #TechIndia #ContentCreation",
+        "tags": ["ai video editing", "reels automation", "hinglish tech", "youtube shorts workflow", "free video editor ai"],
+        "pinned_comment": "Honest batao — ek 30s reel edit karne mein tumhe kitna time lagta hai? 30 min, 2 ghante, ya 4+?"
+      },
+      "export_file": "06_dark_terminal_bento.mp4",
+      "metrics": null
+    }
+  ]
+}

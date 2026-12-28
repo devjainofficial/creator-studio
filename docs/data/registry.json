@@ -1,0 +1,35 @@
+{
+  "schema_version": 2,
+  "default_reference": "01_dark_terminal_bento",
+  "drive_folder_key": "05_STYLE_REFERENCES",
+  "matcher_notes": "When multiple references exist, match script pillar, visual_density, energy, and hook_type against each entry's best_for & tags. Explain selection in 1 line before rendering.",
+  "references": [
+    {
+      "id": "01_dark_terminal_bento",
+      "name": "Dark Terminal Bento / Orbital Hook",
+      "active": true,
+      "default": true,
+      "source_url": "https://www.instagram.com/reel/Dhe12G7hv_s/",
+      "source_creator": "@techie007.dev",
+      "added_date": "2026-12-28",
+      "aspect_ratio": "9:16",
+      "resolution": "1080x1920",
+      "fps": 30,
+      "energy": "calm-sharp",
+      "visual_density": "high (bento cards + data viz)",
+      "hook_type": "orbital depth + 2-line static outlined caption",
+      "best_for": [
+        "tech explainers",
+        "AI / dev breakdowns",
+        "workflow demos",
+        "data-driven talking-head Reels"
+      ],
+      "preview_sheet": "assets/ref_01_contact_sheet.jpg",
+      "safe_zone_note": "Keep critical bottom CTA/cards above y=1700 on IG Reels and right edge x<960 for likes/share icons.",
+      "files": {
+        "spec": "01_dark_terminal_bento/REFERENCE_SPEC.md",
+        "template": "01_dark_terminal_bento/reference_template.py"
+      }
+    }
+  ]
+}

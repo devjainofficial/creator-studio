@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="dark light">
+  <title>Creator Studio — Live Pipeline &amp; Teleprompter</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <div>
+        <div class="eyebrow">HINGLISH · TECH &amp; AI · ₹0 LOCAL STUDIO</div>
+        <h1>Creator Studio</h1>
+        <p class="subtitle">Live tracker, mobile teleprompter, style references &amp; 1-tap IG/YT packaging.</p>
+      </div>
+      <div class="quick-links" id="driveLinks"></div>
+    </header>
+
+    <section class="stats-row" id="statsRow" aria-label="Pipeline summary"></section>
+
+    <div class="tabs">
+      <div class="tablist" role="tablist" aria-label="Studio sections">
+        <button type="button" role="tab" id="tab-pipeline" aria-selected="true">Pipeline</button>
+        <button type="button" role="tab" id="tab-references" aria-selected="false">References</button>
+        <button type="button" role="tab" id="tab-analytics" aria-selected="false">48h Metrics</button>
+        <button type="button" role="tab" id="tab-setup" aria-selected="false">Auto-Publish &amp; Setup</button>
+      </div>
+
+      <div role="tabpanel" id="panel-pipeline" aria-labelledby="tab-pipeline" tabindex="0">
+        <div class="panel-body">
+          <div class="filter-bar">
+            <span class="mono muted">STAGE FILTER:</span>
+            <div class="chip-row" id="stageFilters"></div>
+          </div>
+          <div class="kanban-grid" id="episodeGrid"></div>
+        </div>
+      </div>
+
+      <div role="tabpanel" id="panel-references" aria-labelledby="tab-references" hidden="until-found">
+        <div class="panel-body">
+          <p class="muted panel-lead">Every approved editing style lives here and mirrors Google Drive <strong>05_STYLE_REFERENCES</strong>. Share any Reel/Short link in chat to extract &amp; add <code>02_*</code>, <code>03_*</code>, etc.</p>
+          <div class="ref-grid" id="refGrid"></div>
+        </div>
+      </div>
+
+      <div role="tabpanel" id="panel-analytics" aria-labelledby="tab-analytics" hidden="until-found">
+        <div class="panel-body">
+          <p class="muted panel-lead">48 hours after posting, drop <strong>3s hold %</strong>, <strong>Avg % viewed</strong>, <strong>Saves</strong>, and <strong>Shares</strong> into chat to log here and guide next week's hooks &amp; topic radar.</p>
+          <div id="analyticsWrap"></div>
+        </div>
+      </div>
+
+      <div role="tabpanel" id="panel-setup" aria-labelledby="tab-setup" hidden="until-found">
+        <div class="panel-body setup-grid">
+          <article class="card">
+            <div class="card-tag mint">OPTION A · READY NOW</div>
+            <h2>1-Tap Copy Publishing</h2>
+            <p class="muted">Zero API approvals, zero account risk. Open any <strong>READY</strong> episode, copy the IG caption or YT title/description/tags in one tap, grab the MP4 from Drive <code>02_EDITED_EXPORTS</code>, and post in ~20 seconds.</p>
+          </article>
+          <article class="card">
+            <div class="card-tag amber">OPTION B · DIRECT APIs</div>
+            <h2>YouTube Shorts &amp; Instagram Reels</h2>
+            <ul class="clean-list">
+              <li><strong>YouTube Data API v3:</strong> <code>scripts/publish_youtube.py</code> — resumable upload, defaults safely to <code>private</code> until reviewed.</li>
+              <li><strong>Meta Instagram Graph API:</strong> <code>scripts/publish_instagram.py</code> — 2-step Reels publisher. Requires IG Creator/Business account + FB Page + a public HTTPS video URL (Cloudflare R2 / GCS signed URL).</li>
+            </ul>
+            <div class="copy-block">
+              <div class="copy-head">
+                <span class="mono">Dry-run test command</span>
+                <span class="copy">
+                  <button type="button" class="copy-button" command="--copy" commandfor="cmdDryRun" aria-label="Copy dry-run command">Copy</button>
+                  <span class="tip" role="status"></span>
+                </span>
+              </div>
+              <pre><code id="cmdDryRun">python3 scripts/publish_youtube.py video.mp4 post_package.json --dry-run
+python3 scripts/publish_instagram.py post_package.json --video-url https://... --dry-run</code></pre>
+            </div>
+          </article>
+          <article class="card">
+            <div class="card-tag cyan">FRESH CHAT BOOTSTRAP</div>
+            <h2>Run on Any New VM</h2>
+            <p class="muted">Because each chat uses an isolated VM, clone this repo once in any fresh session to restore scripts, voice rules, and dependencies in ~1 minute.</p>
+            <div class="copy-block">
+              <div class="copy-head">
+                <span class="mono">Bootstrap command</span>
+                <span class="copy">
+                  <button type="button" class="copy-button" command="--copy" commandfor="cmdBoot" aria-label="Copy bootstrap command">Copy</button>
+                  <span class="tip" role="status"></span>
+                </span>
+              </div>
+              <pre><code id="cmdBoot">git clone https://github.com/devjainofficial/creator-studio.git &amp;&amp; cd creator-studio &amp;&amp; bash setup.sh</code></pre>
+            </div>
+          </article>
+        </div>
+      </div>
+    </div>
+
+    <footer class="foot">
+      <span>Public code &amp; tracker only · Raw videos &amp; OAuth secrets never enter this repo</span>
+      <a href="https://github.com/devjainofficial/creator-studio" target="_blank" rel="noopener">GitHub Repo ↗</a>
+    </footer>
+  </div>
+
+  <!-- Light-dismiss episode modal: teleprompter + hooks + 1-tap IG/YT packaging -->
+  <dialog id="epDialog" closedby="any" aria-labelledby="dlgTitle">
+    <div class="dlg-head">
+      <div>
+        <div class="eyebrow" id="dlgMeta"></div>
+        <h2 id="dlgTitle">Episode</h2>
+      </div>
+      <form method="dialog">
+        <button type="submit" class="btn-close" aria-label="Close episode modal">✕ Close</button>
+      </form>
+    </div>
+
+    <div class="dlg-body" id="dlgBody"></div>
+  </dialog>
+
+  <script src="app.js" type="module"></script>
+</body>
+</html>
