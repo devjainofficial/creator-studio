@@ -15,6 +15,13 @@ A zero-slop, modular creator pipeline designed for **Google Antigravity + Google
    - **Option B (Direct APIs):** `scripts/publish_youtube.py` (YouTube Data API v3 resumable upload, defaults to `private`) + `scripts/publish_instagram.py` (Meta Instagram Graph API 2-step Reels publisher).
 7. **48h Analytics Feedback Loop** — Log `3s hold %`, `avg % viewed`, `saves`, and `shares` into `data/analytics_log.json` to steer next week's hooks & topics.
 
+## YouTube Strategy & Diagnostics CLI Tools (MIT, Zero API Cost)
+Ported and Hinglish-adapted from `Jakeschincariol/youtube-agent-skill` (see [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md)):
+- **`scripts/swipe.py`** — Ranks competitor videos by multiple over each channel's own median (`--min 2.0`), reading normalized JSON arrays or raw `yt-dlp --flat-playlist -J` dumps and classifying titles against `prompts/hooks.json`.
+- **`scripts/title.py`** — Lints title + thumbnail overlay as one pairing (desktop 60 / mobile 40 char truncation, duplicate words, vague EN/Hinglish hype terms, `₹`/`$`/`Cr`/`L` numbers).
+- **`scripts/retention.py`** — Parses YouTube Studio `retention.csv` (+ optional `--transcript` / `--duration`) into Hook Leak, Cliffs (exact timestamps + spoken lines), and Slide rate.
+- **`scripts/chapters.py`** — Drafts timestamped chapters from `.srt`/`.vtt`/Whisper `.json` with Hinglish stopwords and enforces YouTube's rules (`0:00` start, `3+` entries, `>=10s` each).
+
 ## Repository Safety Note
 This repo is **public** to serve GitHub Pages for free. **Never commit:**
 - Raw or private videos (`*.mp4`, `*.mov`) — store privately in Google Drive (`Antigravity Video Studio`)

@@ -6,7 +6,7 @@ sudo apt-get update -qq
 sudo apt-get install -y -qq ffmpeg libcairo2-dev pkg-config fonts-liberation fonts-dejavu-core fonts-noto-color-emoji jq
 
 python3 -m pip install -q --upgrade pip
-python3 -m pip install -q numpy scipy pillow opencv-python-headless faster-whisper playwright requests google-api-python-client google-auth-oauthlib
+python3 -m pip install -q numpy scipy pillow opencv-python-headless faster-whisper playwright requests yt-dlp google-api-python-client google-auth-oauthlib
 
 # Ensure Chromium is installed for Playwright (skip if Google Chrome already present)
 if [ ! -x /usr/bin/google-chrome ]; then
