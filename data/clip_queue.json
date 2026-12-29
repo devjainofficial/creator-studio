@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "updated_at": "2026-12-29",
+  "clips": [],
+  "auto_edit_jobs": [
+    {
+      "id": "job_ep001",
+      "episode_ref": "ep001",
+      "mode": "talking-head",
+      "source_file": "01_RAW_INBOX (VID_20261228_184059.mp4)",
+      "reference": "01_dark_terminal_bento",
+      "raw_removed": "17.1s (5 retakes + dead air)",
+      "final_duration": "23.5s",
+      "loudness": "-14 LUFS",
+      "status": "DONE",
+      "output_file": "06_dark_terminal_bento.mp4"
+    }
+  ]
+}

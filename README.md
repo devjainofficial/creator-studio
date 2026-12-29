@@ -1,40 +1,61 @@
-# Creator Studio — End-to-End Hinglish Short-Form Pipeline
+# Creator Studio OS (`devjainofficial/creator-studio`)
 
-Live Studio Tracker (GitHub Pages): **https://devjainofficial.github.io/creator-studio/**
+A zero-slop, Katran-inspired personal **AI Content OS** built on **Google Antigravity + Google Drive (media) + GitHub Pages (live 9-module dashboard & mobile teleprompter) + Local Python 6-Agent Engine + Official IG/YT APIs** — with zero extra SaaS fees (₹0 stack).
 
-A zero-slop, modular creator pipeline designed for **Google Antigravity + Google Drive (media & private state) + GitHub Pages (live tracker & mobile teleprompter) + Official IG/YT Publishing APIs**.
+Live dashboard: **https://devjainofficial.github.io/creator-studio/**
 
-## 7-Stage Pipeline
-1. **Topic Radar** — Last-30-days tech/AI trend scan (Reddit, X, YT, HN) + deduplication against `data/pipeline.json`.
-2. **Viral Hinglish Script (Zero AI Slop)** — 2-layer hook (`0–2s` stop-scroll + `2–5s` retention lock), crunchy open loops every `4–7s`, dual-column spoken + visual cue table, filtered through `prompts/voice_profile.md` & `prompts/script_rubric.md`.
-3. **Mobile Teleprompter** — Tap any `SCRIPTED` card on the live Pages dashboard → full-screen large-font teleprompter → record one messy raw take on your phone → drop into Google Drive `01_RAW_INBOX`.
-4. **Reference-Matched Auto-Edit** — Audio-first RMS/Whisper cut (removes dead air + false starts), picks best reference from `references/registry.json` (`01_dark_terminal_bento` default), streams `1080×1920` `30fps` `48kHz AAC` (`-14 LUFS`) with IG/YT safe-zone discipline.
-5. **Cover & Packaging** — Exports `1080×1920` cover frame (checked for `4:5` Instagram grid crop), IG viral caption (saves/DM trigger), YT Shorts SEO title/description/tags & pinned debate comment.
-6. **QC & Publish (Option A + Option B)**
-   - **Option A (Instant, ₹0):** 1-tap Copy IG/YT packaging directly from the live dashboard + Drive `02_EDITED_EXPORTS` MP4.
-   - **Option B (Direct APIs):** `scripts/publish_youtube.py` (YouTube Data API v3 resumable upload, defaults to `private`) + `scripts/publish_instagram.py` (Meta Instagram Graph API 2-step Reels publisher).
-7. **48h Analytics Feedback Loop** — Log `3s hold %`, `avg % viewed`, `saves`, and `shares` into `data/analytics_log.json` to steer next week's hooks & topics.
+## 6 Specialist Agents Working From One Shared Brain (`data/brain.json`)
+| Agent | Module | What It Owns |
+|---|---|---|
+| **Kestrel** | `scripts/swipe.py` | Last-30-day niche radar, channel-median outlier scoring (`2×+`), source URL capture |
+| **Quill** | `scripts/title.py` + `scripts/carousel.py` | Zero-slop Hinglish scripts, 3 hooks, 6-slide `4:5` carousels + PNG/ZIP packager |
+| **Snip** | `scripts/auto_edit.py` + `scripts/clipper.py` + `scripts/fetch_broll.py` | Talking-head raw-take auto-edit, faceless live-news B-roll reels, podcast vertical clipping |
+| **Chief** | `scripts/chief_qa.py` | Automated 8-rule QA gate (0s hook, banned AI-slop words, mute readability, source credits, hashtags, YT title length, valid reference) |
+| **Pilot** | `scripts/pilot.py` | Draft approvals, rejection logging to Brain, **10-in-a-row IG Autopilot safety gate** (YouTube always manual) |
+| **Ping** | `scripts/ping_dm.py` | Keyword Auto-DM & anti-spam rotated comment replies (Meta Graph API v21 dry-run ready) |
 
-## YouTube Strategy & Diagnostics CLI Tools (MIT, Zero API Cost)
-Ported and Hinglish-adapted from `Jakeschincariol/youtube-agent-skill` (see [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md)):
-- **`scripts/swipe.py`** — Ranks competitor videos by multiple over each channel's own median (`--min 2.0`), reading normalized JSON arrays or raw `yt-dlp --flat-playlist -J` dumps and classifying titles against `prompts/hooks.json`.
-- **`scripts/title.py`** — Lints title + thumbnail overlay as one pairing (desktop 60 / mobile 40 char truncation, duplicate words, vague EN/Hinglish hype terms, `₹`/`$`/`Cr`/`L` numbers).
-- **`scripts/retention.py`** — Parses YouTube Studio `retention.csv` (+ optional `--transcript` / `--duration`) into Hook Leak, Cliffs (exact timestamps + spoken lines), and Slide rate.
-- **`scripts/chapters.py`** — Drafts timestamped chapters from `.srt`/`.vtt`/Whisper `.json` with Hinglish stopwords and enforces YouTube's rules (`0:00` start, `3+` entries, `>=10s` each).
+Unified hub CLI: `python3 scripts/studio.py {status|board|qa|sync|ask "..."}`
+
+## Web Workspace Modules (`docs/` → GitHub Pages)
+1. **Board** — 3-column Kanban (`Needs You` / `Making` / `Scheduled & Posted`), **Ask Studio** command bar, Mode/Stage filters, and Draft Review modal (Teleprompter + Chief QA + Approve/Reject + 1-Tap IG/YT Pack).
+2. **Autopilot** — 10-approval streak meter, hard-locked Instagram Autopilot toggle (`MANUAL ONLY` for YouTube), global pause, recurring IST slots, and Approval History.
+3. **Brain & Team** — Interactive 6-agent orbital diagram + editable Page Brain (`Learned`, `Rejects`, `Style`, `Hooks`, `Captions`, `Edits`, `QA Rules`).
+4. **Carousels** — Live `4:5` preview (`cream_editorial` / `dark_terminal`), inline slide editor, new deck builder, and instant in-browser **1080×1350 PNG + caption.txt + credits.txt ZIP** export (`docs/zip.js`).
+5. **Clipping & Edit** — 4-track auto-edit timeline planner + client-side `.srt`/`.vtt`/Whisper `.json` viral clip scorer.
+6. **Performance** — Real 48h metrics logger + SVG views chart + Kestrel outlier radar + live YouTube Title/Thumb linter.
+7. **Ping (DMs)** — Live comment trigger simulator, anti-spam reply variants, and dry-run Meta API payload preview.
+8. **References** — Style reference library (`01_dark_terminal_bento`, `02_cream_split_broll`).
+9. **Setup & Sync** — Option A (1-tap copy), Option B (IG/YT API scripts), bootstrap command, and 1-click JSON / ZIP export for local browser edits.
+
+> **Persistence note:** GitHub Pages is static. Browser edits (approvals, Brain lessons, carousel edits, Ping triggers, 48h metrics) save instantly to `localStorage` with an **Export JSON Bundle** banner whenever you want to commit them back to `data/`.
+
+## Quick Commands
+```bash
+# Bootstrap on a fresh Linux VM / laptop
+git clone https://github.com/devjainofficial/creator-studio.git
+cd creator-studio
+bash setup.sh
+
+# Unified 6-agent CLI
+python3 scripts/studio.py status
+python3 scripts/studio.py qa --write --sync
+python3 scripts/studio.py ask "check autopilot status"
+python3 scripts/studio.py ask "comment Bhai SETUP bhejo"
+
+# Individual modules
+python3 scripts/carousel.py render cr001 --theme cream_editorial --out exports/cr001
+python3 scripts/clipper.py podcast.srt --top 3 --save-queue --sync
+python3 scripts/auto_edit.py plan ep003 --mode faceless
+python3 scripts/pilot.py status
+python3 scripts/ping_dm.py test "Bhai MEESHO link bhejo"
+```
+
+## Existing Core Workflows (Preserved 100%)
+- **Talking-Head Raw Take Flow:** Pick a `SCRIPTED` episode on the Board → open Mobile Teleprompter → shoot one messy phone take → drop into Drive `01_RAW_INBOX` → edit via `raw-video-animator` → approve & publish.
+- **YouTube Strategy Tools (MIT, Zero API Cost):** `scripts/swipe.py`, `scripts/title.py`, `scripts/retention.py`, `scripts/chapters.py` (see [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md)).
+- **Option B Publishing APIs:** `scripts/publish_youtube.py` (defaults safely to `private`) and `scripts/publish_instagram.py` (requires IG Creator/Business + FB Page + public HTTPS `--video-url`).
 
 ## Repository Safety Note
 This repo is **public** to serve GitHub Pages for free. **Never commit:**
 - Raw or private videos (`*.mp4`, `*.mov`) — store privately in Google Drive (`Antigravity Video Studio`)
-- API secrets, OAuth tokens, `.env`, or `client_secret*.json`
-
-## Quick Bootstrap (Fresh Linux VM / Antigravity Chat)
-```bash
-git clone https://github.com/devjainofficial/creator-studio.git
-cd creator-studio
-bash setup.sh
-```
-
-## Option B Publishing Credentials (Never paste in chat!)
-Copy `templates/.env.example` → `.env` locally (or store via Antigravity credential cards / GitHub Secrets):
-- **YouTube Shorts (`publish_youtube.py`):** `YT_CLIENT_ID`, `YT_CLIENT_SECRET`, `YT_REFRESH_TOKEN` (from Google Cloud Console → YouTube Data API v3). Defaults to `privacyStatus=private` for safe review before going public.
-- **Instagram Reels (`publish_instagram.py`):** `IG_USER_ID`, `IG_ACCESS_TOKEN` (Instagram **Creator/Business** account linked to a Facebook Page via Meta Developer App, `instagram_content_publish` permission) + a **public HTTPS video URL** (`--video-url`, e.g., Cloudflare R2 / GCS signed URL).
+- API secrets, OAuth tokens, `.env`, or `client_secret*.json` (copy `templates/.env.example` → `.env` locally only).

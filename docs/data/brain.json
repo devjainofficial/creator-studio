@@ -1,0 +1,218 @@
+{
+  "schema_version": 1,
+  "updated_at": "2026-12-29",
+  "page": {
+    "name": "Creator Studio OS",
+    "niche": "AI workflows, breaking tech news & developer shortcuts",
+    "audience": "Indian creators, students, developers & solo AI builders",
+    "language": "Hinglish (Roman) + English tech terms",
+    "primary_workflow": "Real researched ideas -> phone raw take -> auto-edit (or faceless/carousel/clip fallback)",
+    "pillars": [
+      "Breaking Tech News",
+      "AI Workflows",
+      "Dev Tools & Repos",
+      "Founder Breakdowns"
+    ],
+    "rival_pages": [
+      "@techie007.dev",
+      "@codewithnishant"
+    ]
+  },
+  "style": {
+    "default_reference": "01_dark_terminal_bento",
+    "secondary_reference": "02_cream_split_broll",
+    "resolution": "1080x1920",
+    "fps": 30,
+    "audio_lufs": -14,
+    "voice_lufs": -16,
+    "aspect_reel": "9:16",
+    "aspect_carousel": "4:5",
+    "fonts": [
+      "Inter",
+      "JetBrains Mono",
+      "Poppins",
+      "Playfair Display"
+    ],
+    "music_rule": "Subtle bed ducked under voice (-18 to -22 dB relative). Never bury Hinglish consonants.",
+    "safe_zones": {
+      "ig_bottom_px": 1700,
+      "ig_right_px": 960,
+      "split_seam_y": 912
+    }
+  },
+  "hooks": {
+    "two_layer_rule": "0-2s stop-scroll visual + claim; 2-5s retention lock / contrast.",
+    "top_patterns": [
+      "Pain-Number (4 ghante vs ₹0)",
+      "Proof-Number (65% pods = 1 dev)",
+      "Contrarian Kill (Maine woh bilkul band kar diya)",
+      "News-Urgency (Dec 28 update + real capture)"
+    ],
+    "banned_openers": [
+      "Hey guys welcome back",
+      "In today's fast-paced world",
+      "Have you ever wondered",
+      "Let's dive in",
+      "Aaj ki is video mein hum dekhenge"
+    ]
+  },
+  "captions": {
+    "max_words_per_line": 7,
+    "burn_in_mute_readable": true,
+    "hashtag_min": 3,
+    "hashtag_max": 5,
+    "cta_rule": "Single specific action only (Comment SETUP / Save / Follow for part 2).",
+    "source_badge_required_for_news": true
+  },
+  "edits": {
+    "cut_dead_air_rms": true,
+    "fade_ms": 30,
+    "vfr_to_cfr": 30,
+    "color_range": "SDR yuv420p",
+    "container_flags": "+faststart",
+    "qa_contact_sheet": "6-panel JPG inspected before approval"
+  },
+  "rejects": [],
+  "rules": [
+    {
+      "id": "rule_hook_fast",
+      "label": "Hook lands within first 3 seconds",
+      "owner": "Chief",
+      "severity": "blocker"
+    },
+    {
+      "id": "rule_zero_slop",
+      "label": "Zero banned AI-slop words from voice_profile.md",
+      "owner": "Chief",
+      "severity": "blocker"
+    },
+    {
+      "id": "rule_mute_captions",
+      "label": "Captions readable on mute & concise per beat",
+      "owner": "Chief",
+      "severity": "warn"
+    },
+    {
+      "id": "rule_concrete_number",
+      "label": "At least one concrete number, date, or ₹/$ figure",
+      "owner": "Chief",
+      "severity": "warn"
+    },
+    {
+      "id": "rule_source_credit",
+      "label": "News/external clips carry saved source & on-screen credit",
+      "owner": "Chief",
+      "severity": "blocker"
+    },
+    {
+      "id": "rule_ig_hashtags",
+      "label": "IG caption uses 3-5 niche hashtags (no hashtag wall)",
+      "owner": "Chief",
+      "severity": "warn"
+    },
+    {
+      "id": "rule_yt_title_len",
+      "label": "YouTube Shorts title <= 70 chars (ideal <= 60)",
+      "owner": "Chief",
+      "severity": "warn"
+    },
+    {
+      "id": "rule_valid_ref",
+      "label": "Style reference exists in references/registry.json",
+      "owner": "Snip",
+      "severity": "blocker"
+    }
+  ],
+  "learned": [
+    {
+      "date": "2026-12-28",
+      "source": "ep001",
+      "note": "Raw talking-head take cut 17.1s of dead air & 5 retakes down to 23.5s punchy final — keep speaking lines 8-14 words max."
+    },
+    {
+      "date": "2026-12-29",
+      "source": "02_cream_split_broll",
+      "note": "For breaking tech news (like Meesho Dec 28), live scrolling webpage captures beat generic stock video for trust."
+    }
+  ],
+  "agents": [
+    {
+      "id": "kestrel",
+      "name": "Kestrel",
+      "role": "Research & Outlier Radar",
+      "accent": "slate",
+      "prompt_example": "What outlier tech topics are beating channel median 2x+ this week?",
+      "script": "scripts/swipe.py",
+      "owns": [
+        "Last-30-day niche radar",
+        "Channel-median outlier scoring (2×+)",
+        "Rival style tracking & source URL capture"
+      ]
+    },
+    {
+      "id": "quill",
+      "name": "Quill",
+      "role": "Hinglish Scripts & Carousels",
+      "accent": "blue",
+      "prompt_example": "Write a zero-slop 40s Hinglish script with 3 hooks for today's top idea.",
+      "script": "scripts/title.py",
+      "owns": [
+        "3 hook variants (IG/YT tagged)",
+        "Dual-column timed script + visual cues",
+        "6-slide carousels + IG/YT packaging"
+      ]
+    },
+    {
+      "id": "snip",
+      "name": "Snip",
+      "role": "Editing, B-Roll & Clipping",
+      "accent": "coral",
+      "prompt_example": "Auto-edit my latest raw take from 01_RAW_INBOX using 02_cream_split_broll.",
+      "script": "scripts/auto_edit.py",
+      "owns": [
+        "Talking-head dead-air/retake cut & YuNet tracking",
+        "Faceless B-roll & live news captures (fetch_broll.py)",
+        "Podcast/long-video vertical clipping (clipper.py)"
+      ]
+    },
+    {
+      "id": "chief",
+      "name": "Chief",
+      "role": "QA Gate & Anti-Slop Auditor",
+      "accent": "amber",
+      "prompt_example": "Check ep002 against voice rules, facts, captions & hashtag limits.",
+      "script": "scripts/chief_qa.py",
+      "owns": [
+        "Banned AI-slop word enforcement",
+        "Hook timing, title length & mute-readability checks",
+        "Source credits & contact-sheet verification"
+      ]
+    },
+    {
+      "id": "pilot",
+      "name": "Pilot",
+      "role": "Scheduling & 10-Approval Autopilot",
+      "accent": "emerald",
+      "prompt_example": "Show today's slots and how many approvals remain before IG autopilot unlocks.",
+      "script": "scripts/pilot.py",
+      "owns": [
+        "Draft approval & rejection streak tracking",
+        "10-in-a-row IG autopilot safety gate",
+        "YouTube uploads ALWAYS wait for human OK"
+      ]
+    },
+    {
+      "id": "ping",
+      "name": "Ping",
+      "role": "Auto-DM & Comment Replies",
+      "accent": "teal",
+      "prompt_example": "Test what Ping sends when someone comments 'Bhai SETUP bhejo'.",
+      "script": "scripts/ping_dm.py",
+      "owns": [
+        "Keyword triggers (SETUP, GUIDE, MEESHO)",
+        "Rotated public reply variants (anti-spam)",
+        "Meta Graph API DM webhook payload builder"
+      ]
+    }
+  ]
+}

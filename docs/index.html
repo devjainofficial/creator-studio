@@ -4,71 +4,147 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="color-scheme" content="dark light">
-  <title>Creator Studio — Live Pipeline &amp; Teleprompter</title>
+  <meta name="description" content="Creator Studio OS — Personal Hinglish AI Content Team with Board, Brain, 6 specialist agents, Chief QA, 10-approval Autopilot, Carousels, Clipping, Auto-edit, and Ping DM studio.">
+  <title>Creator Studio OS — Autonomous Hinglish Content Hub</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%234b74ff'/%3E%3Ctext x='50%25' y='54%25' text-anchor='middle' dominant-baseline='middle' fill='white' font-family='system-ui,sans-serif' font-size='36' font-weight='800'%3EK%3C/text%3E%3C/svg%3E">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
   <div class="shell">
-    <header class="topbar">
-      <div>
-        <div class="eyebrow">HINGLISH · TECH &amp; AI · ₹0 LOCAL STUDIO</div>
-        <h1>Creator Studio</h1>
-        <p class="subtitle">Live tracker, mobile teleprompter, style references &amp; 1-tap IG/YT packaging.</p>
-      </div>
-      <div class="quick-links" id="driveLinks"></div>
-    </header>
-
-    <section class="stats-row" id="statsRow" aria-label="Pipeline summary"></section>
-
-    <div class="tabs">
-      <div class="tablist" role="tablist" aria-label="Studio sections">
-        <button type="button" role="tab" id="tab-pipeline" aria-selected="true">Pipeline</button>
-        <button type="button" role="tab" id="tab-references" aria-selected="false">References</button>
-        <button type="button" role="tab" id="tab-analytics" aria-selected="false">48h Metrics</button>
-        <button type="button" role="tab" id="tab-setup" aria-selected="false">Auto-Publish &amp; Setup</button>
-      </div>
-
-      <div role="tabpanel" id="panel-pipeline" aria-labelledby="tab-pipeline" tabindex="0">
-        <div class="panel-body">
-          <div class="filter-bar">
-            <span class="mono muted">STAGE FILTER:</span>
-            <div class="chip-row" id="stageFilters"></div>
-          </div>
-          <div class="kanban-grid" id="episodeGrid"></div>
+    <header class="topbar" id="topbar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">K</div>
+        <div>
+          <div class="eyebrow">HINGLISH · PERSONAL CONTENT OS · ₹0 STACK</div>
+          <h1>Creator Studio OS</h1>
+          <p class="subtitle">Real ideas, talking-head auto-edit, faceless reels, carousels, clipping &amp; safe 10-approval publishing.</p>
         </div>
       </div>
 
+      <div class="top-actions">
+        <div class="status-pills" id="topStatusPills"></div>
+        <div class="quick-links" id="driveLinks"></div>
+        <button type="button" class="btn-icon" id="themeToggle" aria-label="Toggle color theme" title="Toggle light/dark mode">◐ Theme</button>
+      </div>
+    </header>
+
+    <div class="sync-banner" id="syncBanner" hidden>
+      <span id="syncBannerText"></span>
+      <div class="sync-actions">
+        <button type="button" class="btn-sm primary" id="btnExportBundle">Export JSON Bundle</button>
+        <button type="button" class="btn-sm ghost" id="btnResetLocal">Reset to Repo</button>
+      </div>
+    </div>
+
+    <div class="tabs">
+      <div class="tablist" role="tablist" aria-label="Studio workspace modules">
+        <button type="button" role="tab" id="tab-board" aria-selected="true">Board</button>
+        <button type="button" role="tab" id="tab-autopilot" aria-selected="false">Autopilot</button>
+        <button type="button" role="tab" id="tab-brain" aria-selected="false">Brain &amp; Team</button>
+        <button type="button" role="tab" id="tab-carousels" aria-selected="false">Carousels</button>
+        <button type="button" role="tab" id="tab-clipping" aria-selected="false">Clipping &amp; Edit</button>
+        <button type="button" role="tab" id="tab-performance" aria-selected="false">Performance</button>
+        <button type="button" role="tab" id="tab-ping" aria-selected="false">Ping (DMs)</button>
+        <button type="button" role="tab" id="tab-references" aria-selected="false">References</button>
+        <button type="button" role="tab" id="tab-setup" aria-selected="false">Setup &amp; Sync</button>
+      </div>
+
+      <!-- 1. BOARD (Kanban + Ask Studio) -->
+      <div role="tabpanel" id="panel-board" aria-labelledby="tab-board" tabindex="0">
+        <div class="panel-body">
+          <section class="stats-row" id="statsRow" aria-label="Studio KPI summary"></section>
+
+          <section class="ask-bar" aria-label="Ask Studio command bar">
+            <form id="askForm" class="ask-form">
+              <span class="ask-badge mono">ASK STUDIO</span>
+              <input id="askInput" type="search" placeholder="Try: &quot;qa ep002&quot;, &quot;autopilot&quot;, &quot;brain&quot;, &quot;comment SETUP&quot;, &quot;carousel&quot;, &quot;meesho&quot;…" autocomplete="off">
+              <button type="submit" class="btn-sm primary">Run →</button>
+            </form>
+            <div class="ask-chips" id="askQuickChips"></div>
+            <div class="ask-output" id="askOutput" hidden></div>
+          </section>
+
+          <div class="filter-bar">
+            <span class="mono muted">MODE:</span>
+            <div class="chip-row" id="modeFilters"></div>
+            <span class="mono muted stage-lbl">STAGE:</span>
+            <div class="chip-row" id="stageFilters"></div>
+          </div>
+
+          <div class="board-cols" id="boardColumns"></div>
+        </div>
+      </div>
+
+      <!-- 2. AUTOPILOT (Pilot + 10-approval gate) -->
+      <div role="tabpanel" id="panel-autopilot" aria-labelledby="tab-autopilot" hidden="until-found">
+        <div class="panel-body" id="autopilotRoot"></div>
+      </div>
+
+      <!-- 3. BRAIN & TEAM (6-agent orbit + editable Brain memory) -->
+      <div role="tabpanel" id="panel-brain" aria-labelledby="tab-brain" hidden="until-found">
+        <div class="panel-body" id="brainRoot"></div>
+      </div>
+
+      <!-- 4. CAROUSELS (6-slide live editor + Canvas PNG + ZIP export) -->
+      <div role="tabpanel" id="panel-carousels" aria-labelledby="tab-carousels" hidden="until-found">
+        <div class="panel-body" id="carouselsRoot"></div>
+      </div>
+
+      <!-- 5. CLIPPING & AUTO-EDIT (Transcript clip scorer + timeline preview) -->
+      <div role="tabpanel" id="panel-clipping" aria-labelledby="tab-clipping" hidden="until-found">
+        <div class="panel-body" id="clippingRoot"></div>
+      </div>
+
+      <!-- 6. PERFORMANCE (48h metrics + Kestrel radar + YT title linter) -->
+      <div role="tabpanel" id="panel-performance" aria-labelledby="tab-performance" hidden="until-found">
+        <div class="panel-body" id="performanceRoot"></div>
+      </div>
+
+      <!-- 7. PING (Auto-DM & comment-reply tester + trigger editor) -->
+      <div role="tabpanel" id="panel-ping" aria-labelledby="tab-ping" hidden="until-found">
+        <div class="panel-body" id="pingRoot"></div>
+      </div>
+
+      <!-- 8. REFERENCES (Style library) -->
       <div role="tabpanel" id="panel-references" aria-labelledby="tab-references" hidden="until-found">
         <div class="panel-body">
-          <p class="muted panel-lead">Every approved editing style lives here and mirrors Google Drive <strong>05_STYLE_REFERENCES</strong>. Share any Reel/Short link in chat to extract &amp; add <code>02_*</code>, <code>03_*</code>, etc.</p>
+          <p class="muted panel-lead">Every approved editing style lives here and mirrors Google Drive <strong>05_STYLE_REFERENCES</strong>. Share any Reel/Short link in chat to extract &amp; add <code>03_*</code>, <code>04_*</code>, etc.</p>
           <div class="ref-grid" id="refGrid"></div>
         </div>
       </div>
 
-      <div role="tabpanel" id="panel-analytics" aria-labelledby="tab-analytics" hidden="until-found">
-        <div class="panel-body">
-          <p class="muted panel-lead">48 hours after posting, drop <strong>3s hold %</strong>, <strong>Avg % viewed</strong>, <strong>Saves</strong>, and <strong>Shares</strong> into chat to log here and guide next week's hooks &amp; topic radar.</p>
-          <div id="analyticsWrap"></div>
-        </div>
-      </div>
-
+      <!-- 9. SETUP & SYNC -->
       <div role="tabpanel" id="panel-setup" aria-labelledby="tab-setup" hidden="until-found">
         <div class="panel-body setup-grid">
           <article class="card">
-            <div class="card-tag mint">OPTION A · READY NOW</div>
-            <h2>1-Tap Copy Publishing</h2>
-            <p class="muted">Zero API approvals, zero account risk. Open any <strong>READY</strong> episode, copy the IG caption or YT title/description/tags in one tap, grab the MP4 from Drive <code>02_EDITED_EXPORTS</code>, and post in ~20 seconds.</p>
+            <div class="card-tag emerald">OPTION A · READY NOW</div>
+            <h2>1-Tap Copy + Local Studio</h2>
+            <p class="muted">Zero API fees, zero account risk. Review Drafts on the Board, approve/reject with Chief QA, shoot raw takes with the teleprompter, or download 6-slide Carousel ZIPs right from your browser.</p>
+            <div class="copy-block">
+              <div class="copy-head">
+                <span class="mono">Run unified 6-agent CLI</span>
+                <span class="copy">
+                  <button type="button" class="copy-button" command="--copy" commandfor="cmdStudio" aria-label="Copy Studio CLI command">Copy</button>
+                  <span class="tip" role="status"></span>
+                </span>
+              </div>
+              <pre><code id="cmdStudio">python3 scripts/studio.py status
+python3 scripts/studio.py qa --write --sync
+python3 scripts/studio.py board</code></pre>
+            </div>
           </article>
+
           <article class="card">
             <div class="card-tag amber">OPTION B · DIRECT APIs</div>
             <h2>YouTube Shorts &amp; Instagram Reels</h2>
             <ul class="clean-list">
-              <li><strong>YouTube Data API v3:</strong> <code>scripts/publish_youtube.py</code> — resumable upload, defaults safely to <code>private</code> until reviewed.</li>
-              <li><strong>Meta Instagram Graph API:</strong> <code>scripts/publish_instagram.py</code> — 2-step Reels publisher. Requires IG Creator/Business account + FB Page + a public HTTPS video URL (Cloudflare R2 / GCS signed URL).</li>
+              <li><strong>YouTube Data API v3:</strong> <code>scripts/publish_youtube.py</code> — resumable upload, always waits for your OK (defaults to <code>private</code>).</li>
+              <li><strong>Meta Instagram Graph API:</strong> <code>scripts/publish_instagram.py</code> — 2-step Reels publisher. Needs IG Creator/Business + FB Page + public HTTPS video URL.</li>
+              <li><strong>Auto-DM / Replies:</strong> <code>scripts/ping_dm.py</code> builds Meta Graph API payloads (store tokens only in local <code>.env</code>).</li>
             </ul>
             <div class="copy-block">
               <div class="copy-head">
-                <span class="mono">Dry-run test command</span>
+                <span class="mono">Dry-run publishing test</span>
                 <span class="copy">
                   <button type="button" class="copy-button" command="--copy" commandfor="cmdDryRun" aria-label="Copy dry-run command">Copy</button>
                   <span class="tip" role="status"></span>
@@ -78,10 +154,11 @@
 python3 scripts/publish_instagram.py post_package.json --video-url https://... --dry-run</code></pre>
             </div>
           </article>
+
           <article class="card">
-            <div class="card-tag cyan">FRESH CHAT BOOTSTRAP</div>
-            <h2>Run on Any New VM</h2>
-            <p class="muted">Because each chat uses an isolated VM, clone this repo once in any fresh session to restore scripts, voice rules, and dependencies in ~1 minute.</p>
+            <div class="card-tag blue">FRESH VM / LAPTOP BOOTSTRAP</div>
+            <h2>Pair Any Machine in 1 Line</h2>
+            <p class="muted">Zero paid Claude Code subscription required — works inside Google Antigravity or any Linux/Mac laptop with Python + ffmpeg + Playwright.</p>
             <div class="copy-block">
               <div class="copy-head">
                 <span class="mono">Bootstrap command</span>
@@ -93,29 +170,117 @@ python3 scripts/publish_instagram.py post_package.json --video-url https://... -
               <pre><code id="cmdBoot">git clone https://github.com/devjainofficial/creator-studio.git &amp;&amp; cd creator-studio &amp;&amp; bash setup.sh</code></pre>
             </div>
           </article>
+
+          <article class="card">
+            <div class="card-tag teal">LOCAL STATE &amp; REPO SYNC</div>
+            <h2>Browser Edits ↔ GitHub Repo</h2>
+            <p class="muted">GitHub Pages is static, so approvals, Brain lessons, carousel edits, Ping triggers, and 48h metrics save immediately in your browser's <code>localStorage</code>. Export individual JSON files below whenever you want to commit them back to <code>data/</code>.</p>
+            <div class="export-grid" id="exportButtons"></div>
+          </article>
         </div>
       </div>
     </div>
 
     <footer class="foot">
-      <span>Public code &amp; tracker only · Raw videos &amp; OAuth secrets never enter this repo</span>
-      <a href="https://github.com/devjainofficial/creator-studio" target="_blank" rel="noopener">GitHub Repo ↗</a>
+      <span>Public studio UI &amp; scripts only · Raw videos &amp; OAuth secrets never enter this repo</span>
+      <div class="foot-links">
+        <a href="https://github.com/devjainofficial/creator-studio" target="_blank" rel="noopener">GitHub Repo ↗</a>
+      </div>
     </footer>
   </div>
 
-  <!-- Light-dismiss episode modal: teleprompter + hooks + 1-tap IG/YT packaging -->
+  <!-- Episode / Draft Modal: Teleprompter + Chief QA + Approve/Reject + 1-Tap Copy Pack -->
   <dialog id="epDialog" closedby="any" aria-labelledby="dlgTitle">
     <div class="dlg-head">
       <div>
         <div class="eyebrow" id="dlgMeta"></div>
-        <h2 id="dlgTitle">Episode</h2>
+        <h2 id="dlgTitle">Episode Draft</h2>
       </div>
       <form method="dialog">
         <button type="submit" class="btn-close" aria-label="Close episode modal">✕ Close</button>
       </form>
     </div>
-
     <div class="dlg-body" id="dlgBody"></div>
+  </dialog>
+
+  <!-- Create New Carousel Modal -->
+  <dialog id="newCarouselDialog" closedby="any" aria-labelledby="newCarTitle">
+    <div class="dlg-head">
+      <div>
+        <div class="eyebrow">QUILL · CAROUSEL GENERATOR</div>
+        <h2 id="newCarTitle">New 6-Slide Carousel</h2>
+      </div>
+      <form method="dialog">
+        <button type="submit" class="btn-close" aria-label="Close new carousel modal">✕ Close</button>
+      </form>
+    </div>
+    <form class="dlg-body form-stack" id="newCarouselForm">
+      <label class="field">
+        <span>Deck Title</span>
+        <input name="title" required placeholder="e.g. 5 Free AI Repos Replacing Paid SaaS">
+      </label>
+      <label class="field">
+        <span>Source Credit (optional)</span>
+        <input name="credit" placeholder="e.g. Source: GitHub / Official Docs">
+      </label>
+      <label class="field">
+        <span>Theme</span>
+        <select name="theme">
+          <option value="cream_editorial">Cream Editorial (#F2F0E6 + Terracotta)</option>
+          <option value="dark_terminal">Dark Terminal (#0B0C10 + Royal Blue)</option>
+        </select>
+      </label>
+      <div class="form-actions">
+        <button type="submit" class="btn-sm primary">Create 6-Slide Draft</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Log 48h Metrics Modal -->
+  <dialog id="metricDialog" closedby="any" aria-labelledby="metricDlgTitle">
+    <div class="dlg-head">
+      <div>
+        <div class="eyebrow">KESTREL · 48H FEEDBACK LOOP</div>
+        <h2 id="metricDlgTitle">Log Reel / Short Metrics</h2>
+      </div>
+      <form method="dialog">
+        <button type="submit" class="btn-close" aria-label="Close metrics modal">✕ Close</button>
+      </form>
+    </div>
+    <form class="dlg-body form-stack" id="metricForm">
+      <div class="two-col">
+        <label class="field">
+          <span>Episode ID</span>
+          <select name="episode_id" id="metricEpSelect" required></select>
+        </label>
+        <label class="field">
+          <span>Platform</span>
+          <select name="platform">
+            <option value="Instagram Reels">Instagram Reels</option>
+            <option value="YouTube Shorts">YouTube Shorts</option>
+          </select>
+        </label>
+      </div>
+      <div class="two-col">
+        <label class="field"><span>Views (48h)</span><input name="views" type="number" min="0" value="0" required></label>
+        <label class="field"><span>3s Hold %</span><input name="hold_3s" type="number" min="0" max="100" step="0.1" value="0" required></label>
+      </div>
+      <div class="two-col">
+        <label class="field"><span>Avg % Viewed</span><input name="avg_pct" type="number" min="0" max="300" step="0.1" value="0" required></label>
+        <label class="field"><span>Saves</span><input name="saves" type="number" min="0" value="0" required></label>
+      </div>
+      <div class="two-col">
+        <label class="field"><span>Shares</span><input name="shares" type="number" min="0" value="0" required></label>
+        <label class="field"><span>Posted Date</span><input name="date" type="date" required></label>
+      </div>
+      <label class="field">
+        <span>Lesson for Brain (optional)</span>
+        <input name="lesson" placeholder="e.g. Question opener beat number opener on IG">
+      </label>
+      <div class="form-actions">
+        <button type="submit" class="btn-sm primary">Save 48h Entry</button>
+      </div>
+    </form>
   </dialog>
 
   <script src="app.js" type="module"></script>

@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "updated_at": "2026-12-29",
+  "note": "Populated by scripts/swipe.py from yt-dlp --flat-playlist -J channel dumps or manual topic scans.",
+  "outliers": [
+    {
+      "id": "out_meesho_q2",
+      "topic": "Meesho Q2 FY27: 65% engineering pods led by 1 dev + AI agents",
+      "source": "Emergent News Desk / AIM",
+      "date": "2026-12-28",
+      "url": "https://emergent.sh/news/meesho-65-percent-engineering-pods-ai-agent-led",
+      "multiple": null,
+      "hook_formula": "Proof-Number + Catch",
+      "status": "SCRIPTED (ep002 + cr001)"
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "updated_at": "2026-12-29",
+  "mode": "template-and-webhook-ready",
+  "note": "No Meta access token is stored in this public repo. Connect IG_USER_ID + IG_ACCESS_TOKEN locally in .env to automate replies via scripts/ping_dm.py.",
+  "triggers": [
+    {
+      "id": "trig_setup",
+      "keyword": "SETUP",
+      "aliases": [
+        "pipeline",
+        "repo",
+        "github"
+      ],
+      "episode_ref": "ep001",
+      "active": true,
+      "public_replies": [
+        "Bhej diya DM mein! Check karo 🚀",
+        "Sent! Exact GitHub setup link DM mein hai.",
+        "DM check karo — poora ₹0 pipeline link bhej diya."
+      ],
+      "dm_message": "Hey! Yeh raha exact Creator Studio OS repo (zero paid tools, GitHub Pages + local scripts):\nhttps://github.com/devjainofficial/creator-studio\n\nClone karke `bash setup.sh` chalao — koi doubt ho toh yahi reply kar dena!",
+      "link": "https://github.com/devjainofficial/creator-studio"
+    },
+    {
+      "id": "trig_meesho",
+      "keyword": "MEESHO",
+      "aliases": [
+        "source",
+        "article",
+        "letter"
+      ],
+      "episode_ref": "ep002",
+      "active": true,
+      "public_replies": [
+        "Source article DM kar diya!",
+        "Sent — exact Dec 28 report link DM mein hai.",
+        "Check DM, Q2 FY27 source link bhej diya."
+      ],
+      "dm_message": "Yeh raha Meesho 65% AI-agent pods ka exact source article (Dec 28, 2026):\nhttps://emergent.sh/news/meesho-65-percent-engineering-pods-ai-agent-led\n\nBatao: team chhoti hogi ya cloud bill double?",
+      "link": "https://emergent.sh/news/meesho-65-percent-engineering-pods-ai-agent-led"
+    },
+    {
+      "id": "trig_guide",
+      "keyword": "GUIDE",
+      "aliases": [
+        "free guide",
+        "checklist",
+        "prompts"
+      ],
+      "episode_ref": null,
+      "active": true,
+      "public_replies": [
+        "Guide DM mein bhej diya!",
+        "Check your DMs — checklist link sent."
+      ],
+      "dm_message": "Yeh raha Hinglish script rubric + voice profile (zero AI slop):\nhttps://github.com/devjainofficial/creator-studio/blob/main/prompts/script_rubric.md",
+      "link": "https://github.com/devjainofficial/creator-studio/blob/main/prompts/script_rubric.md"
+    }
+  ]
+}

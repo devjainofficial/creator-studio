@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "updated_at": "2026-12-29",
+  "approval_streak": 0,
+  "unlock_threshold": 10,
+  "instagram_autopilot_enabled": false,
+  "youtube_autopilot_allowed": false,
+  "paused": false,
+  "timezone": "Asia/Kolkata",
+  "best_time": "19:30",
+  "daily_ig_api_limit": 50,
+  "schedule_slots": [
+    {
+      "id": "slot_morning_reel",
+      "label": "Morning Reel",
+      "cadence": "Daily · 09:00 IST",
+      "mode": "faceless",
+      "platforms": [
+        "instagram",
+        "youtube"
+      ],
+      "enabled": true,
+      "ask_first": true
+    },
+    {
+      "id": "slot_evening_reel",
+      "label": "Evening Reel",
+      "cadence": "Daily · 19:30 IST",
+      "mode": "talking-head",
+      "platforms": [
+        "instagram",
+        "youtube"
+      ],
+      "enabled": true,
+      "ask_first": true
+    },
+    {
+      "id": "slot_weekend_carousel",
+      "label": "Weekend Carousel",
+      "cadence": "Sat · 11:00 IST",
+      "mode": "carousel",
+      "platforms": [
+        "instagram"
+      ],
+      "enabled": true,
+      "ask_first": true
+    }
+  ],
+  "approval_log": []
+}

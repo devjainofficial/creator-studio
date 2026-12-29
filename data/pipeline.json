@@ -1,17 +1,20 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "channel": {
-    "name": "Creator Studio",
+    "name": "Creator Studio OS",
+    "edition": "Personal Edition · Single Creator",
     "language": "Hinglish (Roman) + English tech terms",
     "audience": "Indian creators, developers & AI builders",
+    "niche": "AI workflows, breaking tech news & developer shortcuts",
     "default_reference": "01_dark_terminal_bento",
     "drive_links": {
       "inbox": "https://drive.google.com/drive/folders/1rHM6b8y9fPXNHKIAFBAn3Ds1NOSFAlj5",
       "exports": "https://drive.google.com/drive/folders/1er1P7783x5Tfhr7DMGpWnCB-rcMiq9eO",
       "scripts": "https://drive.google.com/drive/folders/1PmUG3VzPEwNQPpGtrBtZbrn0W_f14YTt",
+      "broll": "https://drive.google.com/drive/folders/1_A6uRnzotu4TCNdksECcDj7uSDrIUMPG",
       "references": "https://drive.google.com/drive/folders/1W9X7lPHroovIR5_g037c1jhBCMTkuD5W"
     },
-    "publishing_mode": "Option A (1-tap copy) + Option B (YT/IG API scripts ready)"
+    "publishing_mode": "Option A (1-tap copy) + Option B (YT/IG API scripts)"
   },
   "updated_at": "2026-12-29",
   "episodes": [
@@ -19,14 +22,26 @@
       "id": "ep002",
       "title": "Meesho: 65% Engg Pods Ab AI Agents Chala Rahe?",
       "pillar": "Breaking Tech News",
+      "mode": "talking-head",
       "stage": "SCRIPTED",
       "duration": "~42s (111 words)",
       "reference": "02_cream_split_broll",
       "created_at": "2026-12-29",
+      "scheduled_for": "2026-12-30T19:30:00+05:30",
+      "platforms": [
+        "instagram",
+        "youtube"
+      ],
       "sources": [
         {
           "publisher": "Emergent News Desk (citing Analytics India Magazine / Meesho Q2 FY27 letter)",
           "date": "2026-12-28",
+          "url": "https://emergent.sh/news/meesho-65-percent-engineering-pods-ai-agent-led"
+        }
+      ],
+      "credits": [
+        {
+          "label": "Source: Emergent News Desk / Meesho Q2 FY27",
           "url": "https://emergent.sh/news/meesho-65-percent-engineering-pods-ai-agent-led"
         }
       ],
@@ -94,6 +109,76 @@
         ],
         "pinned_comment": "Honest batao: agar 1 senior dev + AI agents ek poori pod ka kaam kar sakte hain, toh fresher hiring ka kya hoga?"
       },
+      "approval": {
+        "status": "pending",
+        "note": "Record messy phone take via teleprompter, drop into 01_RAW_INBOX.",
+        "decided_at": null
+      },
+      "chief_qa": {
+        "passed": true,
+        "score": 100,
+        "passed_checks": 8,
+        "total_checks": 8,
+        "checked_at": "2026-12-29T17:27:58+00:00",
+        "checks": [
+          {
+            "id": "hook_fast",
+            "label": "Hook lands at 0s (zero throat-clearing)",
+            "severity": "blocker",
+            "status": "pass",
+            "detail": "First beat '00:00–00:03' clean"
+          },
+          {
+            "id": "zero_slop",
+            "label": "Zero banned AI-slop buzzwords",
+            "severity": "blocker",
+            "status": "pass",
+            "detail": "Clean Hinglish voice"
+          },
+          {
+            "id": "mute_captions",
+            "label": "Captions readable on mute (<=24 words/beat)",
+            "severity": "warn",
+            "status": "pass",
+            "detail": "7 beats concise"
+          },
+          {
+            "id": "concrete_number",
+            "label": "Carries concrete number, date, or ₹/$ figure",
+            "severity": "warn",
+            "status": "pass",
+            "detail": "Figures: 65%, 171%, 41%, 17"
+          },
+          {
+            "id": "source_credit",
+            "label": "Source saved & credited (news/external footage)",
+            "severity": "blocker",
+            "status": "pass",
+            "detail": "1 source(s) saved"
+          },
+          {
+            "id": "ig_hashtags",
+            "label": "IG caption uses 3-5 niche hashtags",
+            "severity": "warn",
+            "status": "pass",
+            "detail": "5 hashtag(s)"
+          },
+          {
+            "id": "yt_title_len",
+            "label": "YouTube Shorts title <= 70 chars",
+            "severity": "warn",
+            "status": "pass",
+            "detail": "63 chars"
+          },
+          {
+            "id": "valid_ref",
+            "label": "Style reference exists in registry.json",
+            "severity": "blocker",
+            "status": "pass",
+            "detail": "02_cream_split_broll"
+          }
+        ]
+      },
       "export_file": null,
       "metrics": null
     },
@@ -101,11 +186,19 @@
       "id": "ep001",
       "title": "4 Ghante ki Reel Editing = ₹0 Auto AI Pipeline",
       "pillar": "AI Workflows",
+      "mode": "talking-head",
       "stage": "READY",
       "duration": "23.5s",
       "reference": "01_dark_terminal_bento",
       "raw_removed": "17.1s (5 retakes + dead air)",
       "created_at": "2026-12-28",
+      "scheduled_for": "2026-12-29T19:30:00+05:30",
+      "platforms": [
+        "instagram",
+        "youtube"
+      ],
+      "sources": [],
+      "credits": [],
       "hooks": [
         "Most creators waste 4 hours on 1 reel (Pain-Number · IG/YT)",
         "Maine Premiere aur CapCut dono band kar diye (Contrarian · IG)",
@@ -165,7 +258,229 @@
         ],
         "pinned_comment": "Honest batao — ek 30s reel edit karne mein tumhe kitna time lagta hai? 30 min, 2 ghante, ya 4+?"
       },
+      "approval": {
+        "status": "pending",
+        "note": "Rendered MP4 is waiting in Drive 02_EDITED_EXPORTS. Review and approve to post.",
+        "decided_at": null
+      },
+      "chief_qa": {
+        "passed": true,
+        "score": 88,
+        "passed_checks": 7,
+        "total_checks": 8,
+        "checked_at": "2026-12-29T17:27:58+00:00",
+        "checks": [
+          {
+            "id": "hook_fast",
+            "label": "Hook lands at 0s (zero throat-clearing)",
+            "severity": "blocker",
+            "status": "pass",
+            "detail": "First beat '00:00–04:39' clean"
+          },
+          {
+            "id": "zero_slop",
+            "label": "Zero banned AI-slop buzzwords",
+            "severity": "blocker",
+            "status": "pass",
+            "detail": "Clean Hinglish voice"
+          },
+          {
+            "id": "mute_captions",
+            "label": "Captions readable on mute (<=24 words/beat)",
+            "severity": "warn",
+            "status": "warn",
+            "detail": "Trim beat(s): 12:05–19:46"
+          },
+          {
+            "id": "concrete_number",
+            "label": "Carries concrete number, date, or ₹/$ figure",
+            "severity": "warn",
+            "status": "pass",
+            "detail": "Figures: 30, ₹0"
+          },
+          {
+            "id": "source_credit",
+            "label": "Source saved & credited (news/external footage)",
+            "severity": "blocker",
+            "status": "pass",
+            "detail": "Original footage (no external source needed)"
+          },
+          {
+            "id": "ig_hashtags",
+            "label": "IG caption uses 3-5 niche hashtags",
+            "severity": "warn",
+            "status": "pass",
+            "detail": "5 hashtag(s)"
+          },
+          {
+            "id": "yt_title_len",
+            "label": "YouTube Shorts title <= 70 chars",
+            "severity": "warn",
+            "status": "pass",
+            "detail": "57 chars (<=60 desktop ideal)"
+          },
+          {
+            "id": "valid_ref",
+            "label": "Style reference exists in registry.json",
+            "severity": "blocker",
+            "status": "pass",
+            "detail": "01_dark_terminal_bento"
+          }
+        ]
+      },
       "export_file": "06_dark_terminal_bento.mp4",
+      "metrics": null
+    },
+    {
+      "id": "ep003",
+      "title": "Meesho AI Pods — Faceless B-Roll Cutdown (30s)",
+      "pillar": "Breaking Tech News",
+      "mode": "faceless",
+      "stage": "IDEA",
+      "duration": "~30s (74 words)",
+      "reference": "02_cream_split_broll",
+      "created_at": "2026-12-29",
+      "scheduled_for": "2026-12-31T09:00:00+05:30",
+      "platforms": [
+        "instagram",
+        "youtube"
+      ],
+      "sources": [
+        {
+          "publisher": "Emergent News Desk (citing Analytics India Magazine / Meesho Q2 FY27 letter)",
+          "date": "2026-12-28",
+          "url": "https://emergent.sh/news/meesho-65-percent-engineering-pods-ai-agent-led"
+        }
+      ],
+      "credits": [
+        {
+          "label": "Source: Emergent News Desk / Meesho Q2 FY27",
+          "url": "https://emergent.sh/news/meesho-65-percent-engineering-pods-ai-agent-led"
+        }
+      ],
+      "hooks": [
+        "1 engineer + AI agents = poora tech pod? (Question-Number · IG)",
+        "GPU bill +150%: Meesho ke AI gamble ka asli bill (Contrarian · YT)",
+        "3× code reviews par 41% fast approval — kaise? (Proof · IG/YT)"
+      ],
+      "script": [
+        {
+          "t": "00:00–00:03",
+          "line": "Meesho ke 65% tech pods ab sirf ek developer chalata hai.",
+          "cue": "Faceless split: live news capture top + cream lower headline \"65% PODS = 1 DEV\""
+        },
+        {
+          "t": "00:03–00:10",
+          "line": "Baaki repetitive coding, reviews aur test runs AI agents sambhalte hain — Q2 FY27 letter ke hisaab se.",
+          "cue": "Live scrolling emergent.sh clip + Source badge bottom-left"
+        },
+        {
+          "t": "00:10–00:18",
+          "line": "Code reviews triple hue. Approval time 41% kam. Aur ML testing 17 din se seedha 3 din.",
+          "cue": "Animated cream stat cards: 3× · -41% · 17d → 3d"
+        },
+        {
+          "t": "00:18–00:25",
+          "line": "Par GPU setup 150% badhana pada. Server bill 1.9% se 2.3% of NMV pahunch gaya.",
+          "cue": "16:9 blurred-fill server B-roll + animated cost bar"
+        },
+        {
+          "t": "00:25–00:30",
+          "line": "Comment MEESHO agar full breakdown carousel chahiye.",
+          "cue": "Cream CTA card + IG comment pill \"MEESHO\""
+        }
+      ],
+      "instagram": {
+        "caption": "No shoot day cutdown: Meesho Q2 FY27 letter mein AI pods ke numbers dekho.\n\n65% pods 1-dev led. Code reviews 3×. ML models 17d → 3d. Par server bill 1.9% → 2.3% of NMV (+150% GPU).\n\nComment \"MEESHO\" for the 6-slide breakdown 👇",
+        "hashtags": [
+          "#Meesho",
+          "#TechNewsIndia",
+          "#AIAgents",
+          "#DevIndia"
+        ]
+      },
+      "youtube": {
+        "title": "Meesho's 1-Dev AI Pods: 3x Reviews vs +150% GPU Bill #Shorts",
+        "description": "Meesho Q2 FY27 letter breakdown: 65% pods led by 1 engineer + AI agents, 3x code reviews, -41% approval time, ML launch 17d -> 3d, with +150% GPU spend.\n\nSource: Emergent News Desk (Dec 28, 2026).\n\n#Shorts #Meesho #AIAgents #TechIndia",
+        "tags": [
+          "meesho ai pods",
+          "ai coding agents",
+          "tech news india",
+          "gpu cost ai"
+        ],
+        "pinned_comment": "Speed ke liye +150% GPU bill worth it hai ya risky?"
+      },
+      "approval": {
+        "status": "pending",
+        "note": "Optional faceless companion reel if you skip shooting ep002 raw take.",
+        "decided_at": null
+      },
+      "chief_qa": {
+        "passed": true,
+        "score": 100,
+        "passed_checks": 8,
+        "total_checks": 8,
+        "checked_at": "2026-12-29T17:27:58+00:00",
+        "checks": [
+          {
+            "id": "hook_fast",
+            "label": "Hook lands at 0s (zero throat-clearing)",
+            "severity": "blocker",
+            "status": "pass",
+            "detail": "First beat '00:00–00:03' clean"
+          },
+          {
+            "id": "zero_slop",
+            "label": "Zero banned AI-slop buzzwords",
+            "severity": "blocker",
+            "status": "pass",
+            "detail": "Clean Hinglish voice"
+          },
+          {
+            "id": "mute_captions",
+            "label": "Captions readable on mute (<=24 words/beat)",
+            "severity": "warn",
+            "status": "pass",
+            "detail": "5 beats concise"
+          },
+          {
+            "id": "concrete_number",
+            "label": "Carries concrete number, date, or ₹/$ figure",
+            "severity": "warn",
+            "status": "pass",
+            "detail": "Figures: 65%, 2, 27, 41%"
+          },
+          {
+            "id": "source_credit",
+            "label": "Source saved & credited (news/external footage)",
+            "severity": "blocker",
+            "status": "pass",
+            "detail": "1 source(s) saved"
+          },
+          {
+            "id": "ig_hashtags",
+            "label": "IG caption uses 3-5 niche hashtags",
+            "severity": "warn",
+            "status": "pass",
+            "detail": "4 hashtag(s)"
+          },
+          {
+            "id": "yt_title_len",
+            "label": "YouTube Shorts title <= 70 chars",
+            "severity": "warn",
+            "status": "pass",
+            "detail": "60 chars (<=60 desktop ideal)"
+          },
+          {
+            "id": "valid_ref",
+            "label": "Style reference exists in registry.json",
+            "severity": "blocker",
+            "status": "pass",
+            "detail": "02_cream_split_broll"
+          }
+        ]
+      },
+      "export_file": null,
       "metrics": null
     }
   ]

@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "updated_at": "2026-12-29",
+  "carousels": [
+    {
+      "id": "cr001",
+      "episode_ref": "ep002",
+      "title": "Meesho: 65% Engg Pods = 1 Dev + AI Agents",
+      "theme": "cream_editorial",
+      "aspect": "4:5",
+      "width": 1080,
+      "height": 1350,
+      "stage": "READY",
+      "source_credit": "Source: Emergent News Desk / Meesho Q2 FY27 Letter (Dec 28, 2026)",
+      "caption": "Meesho ke Q2 FY27 letter ne engineering team structure ko reset kar diya — par asli story sirf speed nahi, GPU bill hai.\n\nSwipe through all 6 slides for the exact numbers (+171% self-reported productivity, 3× reviews, 17d → 3d ML, +150% GPU).\n\nSave this post for your next AI engineering debate.\n\nComment \"MEESHO\" agar raw link chahiye 👇",
+      "hashtags": [
+        "#TechNewsIndia",
+        "#Meesho",
+        "#AIAgents",
+        "#SoftwareEngineering",
+        "#DevIndia"
+      ],
+      "slides": [
+        {
+          "index": 1,
+          "kicker": "Q2 FY27 · DEC 28 UPDATE",
+          "headline": "Meesho ke 65% tech pods ab 1 engineer chala raha hai.",
+          "body": "Baaki kaam? AI agents. Swipe karo — speed bhi crazy hai aur hidden bill bhi.",
+          "footer": "Swipe 1/6 →"
+        },
+        {
+          "index": 2,
+          "kicker": "PRODUCTIVITY",
+          "headline": "+171% internal output jump",
+          "body": "March se September ke beech company-reported productivity score 171% upar gaya. Note: self-reported metric hai — blind trust mat karna.",
+          "footer": "2/6 · Context matters"
+        },
+        {
+          "index": 3,
+          "kicker": "ENGINEERING SPEED",
+          "headline": "3× code reviews. -41% approval time.",
+          "body": "Zyada code review hone ke baad bhi merge queue slow nahi hui — approval turnaround 41% fast hua.",
+          "footer": "3/6 · Velocity"
+        },
+        {
+          "index": 4,
+          "kicker": "ML SHIPPING",
+          "headline": "17 din → 3 din mein ML models live.",
+          "body": "Jo ML experimentation cycle lagbhag 3 hafte leti thi, AI-assisted pods mein 3 din tak compress ho gayi.",
+          "footer": "4/6 · Deployment"
+        },
+        {
+          "index": 5,
+          "kicker": "THE CATCH",
+          "headline": "GPU setup +150%. Free lunch nahi mila.",
+          "body": "Server bill seedha 1.9% se badh kar 2.3% of NMV pahunch gaya. AI agents fast hain, par compute sasta nahi aata.",
+          "footer": "5/6 · Unit economics"
+        },
+        {
+          "index": 6,
+          "kicker": "YOUR TAKE",
+          "headline": "Team chhoti hogi ya cloud bill double?",
+          "body": "Agar 1 senior dev + AI agents ek poori pod handle karein, toh fresher hiring aur infra margins kaise balance honge? Comment karo.",
+          "footer": "6/6 · Save & Share"
+        }
+      ]
+    }
+  ]
+}
