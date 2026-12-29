@@ -1,0 +1,53 @@
+{
+  "license_note": "Royalty-free Pexels License stock videos (free for commercial & personal use, no watermark, no attribution required).",
+  "clips": [
+    {
+      "file": "01_timeline_close.mp4",
+      "pexels_id": 34845729,
+      "url": "https://www.pexels.com/video/close-up-of-video-editing-timeline-interface-34845729/",
+      "download_url": "https://www.pexels.com/download/video/34845729/",
+      "trim": {"start": 1.0, "dur": 3.0},
+      "role": "Hook cut 1 (50/50 split top) — manual timeline pain"
+    },
+    {
+      "file": "02_neon_cyber_3d.mp4",
+      "pexels_id": 18419932,
+      "url": "https://www.pexels.com/video/a-futuristic-city-with-neon-lights-and-a-glowing-blue-light-18419932/",
+      "download_url": "https://www.pexels.com/download/video/18419932/",
+      "trim": {"start": 1.5, "dur": 5.5},
+      "role": "Hook cut 2 (split top) & Zero-Cost full-screen 3D climax"
+    },
+    {
+      "file": "03_phone_record_vert.mp4",
+      "pexels_id": 8360264,
+      "url": "https://www.pexels.com/video/a-man-recording-a-video-on-a-cellphone-8360264/",
+      "download_url": "https://www.pexels.com/download/video/8360264/",
+      "trim": {"start": 2.0, "dur": 4.0},
+      "role": "Full-screen vertical B-roll — creator filming raw take on phone"
+    },
+    {
+      "file": "04_timeline_wide.mp4",
+      "pexels_id": 7699548,
+      "url": "https://www.pexels.com/video/computer-video-editing-7699548/",
+      "download_url": "https://www.pexels.com/download/video/7699548/",
+      "trim": {"start": 3.0, "dur": 3.0},
+      "role": "16:9-in-9:16 blurred-fill clip 1 — timeline auto-cut"
+    },
+    {
+      "file": "05_devs_coding.mp4",
+      "pexels_id": 6804109,
+      "url": "https://www.pexels.com/video/people-coding-on-computer-6804109/",
+      "download_url": "https://www.pexels.com/download/video/6804109/",
+      "trim": {"start": 11.0, "dur": 3.5},
+      "role": "16:9-in-9:16 blurred-fill clip 2 — AI/open-source dev stack"
+    },
+    {
+      "file": "06_ai_sculpture_3d.mp4",
+      "pexels_id": 18069234,
+      "url": "https://www.pexels.com/video/an-artist-s-animation-of-artificial-intelligence-ai-this-video-represents-how-ai-powered-tools-can-support-us-and-save-time-it-was-created-by-martina-stiftinger-as-part-of-the-visualis-18069234/",
+      "download_url": "https://www.pexels.com/download/video/18069234/",
+      "trim": {"start": 13.0, "dur": 4.0},
+      "role": "50/50 split top — 3D AI clip w/ orange spotlight ring & AI prompt UI"
+    }
+  ]
+}

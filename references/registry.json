@@ -21,7 +21,7 @@
       "best_for": [
         "tech explainers",
         "AI / dev breakdowns",
-        "workflow demos",
+        "workflow audits",
         "data-driven talking-head Reels"
       ],
       "preview_sheet": "assets/ref_01_contact_sheet.jpg",
@@ -29,6 +29,34 @@
       "files": {
         "spec": "01_dark_terminal_bento/REFERENCE_SPEC.md",
         "template": "01_dark_terminal_bento/reference_template.py"
+      }
+    },
+    {
+      "id": "02_cream_split_broll",
+      "name": "Cream Split-Screen + Real Internet B-Roll",
+      "active": true,
+      "default": false,
+      "source_url": "https://www.instagram.com/reel/DhUeccVgTyZ/",
+      "source_creator": "@codewithnishant",
+      "added_date": "2026-12-29",
+      "aspect_ratio": "9:16",
+      "resolution": "1080x1920",
+      "fps": 30,
+      "energy": "fast-editorial",
+      "visual_density": "high (real B-roll + UI mockups + cream cards)",
+      "hook_type": "50/50 split B-roll cuts + bold headline + white launch pill",
+      "best_for": [
+        "tool / repo roundups",
+        "AI product launches",
+        "fast B-roll storytelling",
+        "comment-keyword guide CTAs"
+      ],
+      "preview_sheet": "assets/ref_02_contact_sheet.jpg",
+      "safe_zone_note": "Keep split-seam captions centered at y=912 and full-screen captions above y=1660 so IG UI never overlaps.",
+      "files": {
+        "spec": "02_cream_split_broll/REFERENCE_SPEC.md",
+        "template": "02_cream_split_broll/reference_template.py",
+        "broll_sources": "02_cream_split_broll/broll_sources.json"
       }
     }
   ]
