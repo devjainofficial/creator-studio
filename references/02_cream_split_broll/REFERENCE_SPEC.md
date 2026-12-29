@@ -1,60 +1,46 @@
-# Reference Spec: `02_cream_split_broll` (Cream Split-Screen + Real Internet B-Roll)
+# Reference Spec: `02_cream_split_broll` (Cream Split-Screen + Real Internet B-Roll v2)
 
 - **Source Reel:** `https://www.instagram.com/reel/DhUeccVgTyZ/`
 - **Creator:** `@codewithnishant`
-- **Extracted:** `2026-12-29`
+- **Updated:** `2026-12-29` (v2: live-captured scrolling webpage/repo videos + rotating AI reticle + full-screen closing guide card + latest-news freshness policy)
 - **Output Format:** `1080×1920` (`9:16`), `30fps` CFR, H.264 `yuv420p`, `48kHz` stereo AAC `-14 LUFS`, `$0` local render
 
 ---
 
-## 1. Four Signature Layout Modes
-| Mode | Geometry (`1080×1920`) | When to Use |
+## 1. Latest-News & Fresh B-Roll Sourcing Rule (MANDATORY)
+Whenever a script mentions **breaking AI/tech news, launches, new repos, outages, or recent events (`last 7–30 days`)**:
+1. Run `google_search` first to gather **the newest official articles, launch blogs, GitHub repos, or press demos** (record publisher name + date).
+2. Capture **real, smoothly scrolling HD video clips** directly from those live pages via:
+   ```bash
+   python3 scripts/fetch_broll.py capture-page <URL> --out broll/live_<slug>.mp4 --w 1020 --h 574 --dur 3.0 --scroll 420
+   ```
+3. Pair with fresh royalty-free stock clips via `fetch_broll.py download-pexels <ID> ...` (no watermarks, no bot-check bypassing).
+4. Run `fetch_broll.py contact-sheet broll/ --out /tmp/broll_qa.jpg` and inspect via `view_file` **before rendering** (reject clips with watermarks, stray unrelated YouTube titles, or baked-in captions).
+5. Always display a clean tiny **`Source: <publisher / repo>`** pill/credit on screen for live news/stock inserts.
+
+---
+
+## 2. Four Signature Layout Modes
+| Mode | Geometry (`1080×1920`) | Use Case |
 |---|---|---|
-| **A. 50/50 Vertical Split Screen** | Top `0..960`: real B-roll / 3D render / `#F2F0E6` cream UI cards. Bottom `960..1920`: talking head centered tightly (`crop` on YuNet face). Sharp seam at `y=960`. | Hook, repo/tool reveals, AI editor prompt-bar mockup, CTA comment pill |
-| **B. Full-Screen Cream Canvas (`#F2F0E6`)** | Full `1080×1920` warm cream, zero talking head | Animated stack counter + icon grid, wipe transitions (6 frames), final `FREE GUIDE` list card |
-| **C. Full-Screen B-Roll / Talking Head** | Edge-to-edge `9:16` | High-energy vertical B-roll (creator filming), 3D renders, brief direct-to-camera emphasis lines |
-| **D. 16:9-in-9:16 Blurred-Fill Frame** | Sharp centered `1080×608` (`y=656..1264`) landscape internet clip w/ soft drop shadow over zoomed Gaussian-blurred copy of itself | Integrating real landscape YouTube/demo/software clips with zero black bars or awkward cropping |
+| **A. 50/50 Vertical Split Screen** | Top `0..960`: real B-roll / `#F2F0E6` cream + live tilted/badged webpage cards. Bottom `960..1920`: tight talking head. Seam `y=960`. | Hook, live GitHub/news cards, AI prompt editor, IG comment CTA |
+| **B. Full-Screen Cream Canvas (`#F2F0E6`)** | Full `1080×1920` warm cream | Stack counter + tool grid, 6-frame cream wipe flash, final closing `FREE GUIDE` list card |
+| **C. Full-Screen B-Roll / Talking Head** | Edge-to-edge `9:16` | Native vertical filming B-roll, 3D renders, direct-to-camera punch lines |
+| **D. 16:9-in-9:16 Blurred-Fill Frame** | Sharp centered `1016×572` rounded card + shadow over zoomed Gaussian-blurred copy | Landscape internet clips, demos, and coding footage w/ `0.22s` cross-dissolves |
 
 ---
 
-## 2. Color Palette & Visual Polish
-| Token | Hex | Usage |
-|---|---|---|
-| Warm Cream Canvas | `#F2F0E6` | Split-screen top canvas, full-screen counter/guide canvas, 6-frame wipe flash |
-| Card White | `#FFFFFF` | GitHub repo cards, pill badges, AI prompt editor, comment bar (`radius: 16–20px`, soft shadow) |
-| Terracotta Accent | `#D96B43` | Emphasis caption words, `01`/`02` corner badges, counter digits, spotlight ring, `FREE GUIDE` pill, send button |
-| Charcoal Dark | `#1C1C1C` | Text on cream canvas + dark CTA preview card |
-| Pure White | `#FFFFFF` | Captions over video/B-roll (paired with dark stroke/shadow) |
+## 3. Color Palette & Typography
+- **Cream:** `#F2F0E6` · **Card White:** `#FFFFFF` · **Terracotta:** `#D96B43` · **Charcoal:** `#1C1C1C`
+- **Fonts:** `Inter` (`600/700/800/900`) + `JetBrains Mono` (`500/600`), loaded offline from `@fontsource`.
+- **Captions:** Seam-centered (`y=912`, white w/ dark stroke + terracotta keyword), lower-third full-screen (`y=1485`), or clean charcoal/terracotta on cream (`y=1560`, zero outline).
 
 ---
 
-## 3. Typography & Caption Rules
-- **Font Stack:** `Inter` (`700/800/900`) + `JetBrains Mono` (`500/600`) for HUD labels/repo stats/metrics (offline from `@fontsource`).
-- **Caption Placement:**
-  - **50/50 Split:** Centered right on the horizontal seam (`y ≈ 916..960px`), 1–3 lowercase words, white w/ dark stroke (`8px`) + terracotta emphasis word!
-  - **Full-Screen Video:** Lower-third (`y ≈ 1480px`), progressive reveal or terracotta emphasis word.
-  - **Full-Screen Cream:** Lower-third (`y ≈ 1540px`), dark `#1C1C1C` / `#D96B43` (NO outline needed on light background!).
-
----
-
-## 4. Real Internet B-Roll Rules
-- Source **royalty-free / watermark-free** clips (e.g., Pexels `https://www.pexels.com/download/video/<ID>/`, Mixkit, Wikimedia Commons) and archive metadata in `broll_sources.json`.
-- Trim to exact needed durations (`3–5.5s`) at `1080px`-wide `30fps` CFR `yuv420p` (`-an`) so rendering stays fast & compact (`~5–10 MB` total).
-- Always visually inspect downloaded clips via contact sheet before compositing (zero watermarks, zero baked-in subtitles).
-
----
-
-## 5. Signature Motion-Graphic Components
-1. **Static Hook + Rapid B-Roll Cut:** `[icon] Bold 2-line Headline` (white + terracotta) + white rounded launch pill floating over B-roll clips swapping every `~2.1s`.
-2. **Tilted & Flat GitHub Repo Cards:** Crisp white card with repo name, description, stats row (`stars / forks / used by`), multi-color language bar, optional `-3°` tilt OR terracotta `01` overlapping corner index badge.
-3. **Full-Screen Cream Counter + Icon Grid:** Large counting terracotta numeral (`1 → 6`) above a `3×2` rounded-square tool tile grid popping in sequentially.
-4. **Powers-of-10 Scale Label + Bar:** Animated white technical label + underline bar above the 16:9 blurred-fill clip (`-17.1s` → `48/48`).
-5. **AI Prompt-Editor UI Mockup + Spotlight Ring:** Floating white card with tool chips (`Zoom | Track | Spotlight | Behind Head`), thumbnail, live typewriter prompt input, terracotta send button, and animated thin circular tracking ring over 3D clip.
-6. **Cream Wipe Flash (`6 frames`) → CTA Comment Pill + Dark `#1C1C1C` Guide Card:** `studio|` typing inside an Instagram-style comment pill + dark rounded `FREE GUIDE` preview card sliding upward.
-
----
-
-## 6. Pacing & Audio Mix
-- Cut/visual change every `1.5–2.5s`, layout mode switches every `2.0–3.5s`.
-- Clean hard cuts + 6-frame `#F2F0E6` cream wipe flash into CTA.
-- Subtle rhythmic tech synth bed + crisp click/whoosh/typewriter pop SFX on cuts, tile pop-ins, and repo cards → `-14 LUFS`, `48kHz` stereo AAC.
+## 4. Key Components in `reference_template.py` (v2)
+- Clean `04_timeline_wide` + `02_neon_cyber_3d` rapid hook cuts under static `Premiere & CapCut / are cooked?` + white `₹0 Auto Edit live` pill
+- **Real live scrolling GitHub video cards** (`07_live_creator_studio.mp4` tilted `-2.5°` + `08_live_faster_whisper.mp4` flat w/ terracotta `01` corner index badge!)
+- Full-screen cream counter (`1→6`) + `3×2` rounded tool tile grid
+- `16:9-in-9:16` blurred-fill with **smooth cross-dissolve**, **live counting metrics** (`-17.1 s`, `48 / 48`), and `SOURCE` credit chip
+- AI prompt-editor UI mockup with mini clip thumbnail, **rotating dashed tracking reticle**, and `TRACKED · 98%` chip over purple 3D AI cubes (`max_frames=78`)
+- 6-frame `#F2F0E6` cream wipe → 50/50 split IG comment CTA (`studio|`) + dark `#1C1C1C` preview card → **Full-screen cream closing `FREE GUIDE` list (`01..06`)**
