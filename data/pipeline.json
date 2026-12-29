@@ -13,8 +13,90 @@
     },
     "publishing_mode": "Option A (1-tap copy) + Option B (YT/IG API scripts ready)"
   },
-  "updated_at": "2026-12-28",
+  "updated_at": "2026-12-29",
   "episodes": [
+    {
+      "id": "ep002",
+      "title": "Meesho: 65% Engg Pods Ab AI Agents Chala Rahe?",
+      "pillar": "Breaking Tech News",
+      "stage": "SCRIPTED",
+      "duration": "~42s (111 words)",
+      "reference": "02_cream_split_broll",
+      "created_at": "2026-12-29",
+      "sources": [
+        {
+          "publisher": "Emergent News Desk (citing Analytics India Magazine / Meesho Q2 FY27 letter)",
+          "date": "2026-12-28",
+          "url": "https://emergent.sh/news/meesho-65-percent-engineering-pods-ai-agent-led"
+        }
+      ],
+      "hooks": [
+        "Meesho ke 65% engineering pods ab sirf ek insaan chala raha hai (Proof-Number · IG/YT)",
+        "1 dev + AI agents = 3× code, par server bill dekhna zaroori hai (Contrarian · YT)",
+        "Indian tech company ne chupchap team size reset kar diya — Dec 28 update (News-Urgency · IG)"
+      ],
+      "script": [
+        {
+          "t": "00:00–00:03",
+          "line": "Meesho ke 65% engineering pods ab sirf ek insaan chalata hai.",
+          "cue": "50/50 split hook: live coding B-roll top + bold headline \"Meesho: 1 Dev / = Full Pod?\" + white pill \"Q2 FY27 · Dec 28\""
+        },
+        {
+          "t": "00:03–00:06",
+          "line": "Baaki kaam? AI agents. Aur numbers aur crazy hain.",
+          "cue": "Hard cut to cream #F2F0E6 + tilted live capture of emergent.sh article (Source badge bottom-left)"
+        },
+        {
+          "t": "00:06–00:13",
+          "line": "March se September ke beech unka internal productivity score 171% jump hua — haan, company-reported hai, blind trust mat karna.",
+          "cue": "Full-screen cream counter animates 0% → +171% + subtle mono tag \"self-reported metric\""
+        },
+        {
+          "t": "00:13–00:20",
+          "line": "Code reviews triple hue, phir bhi approval time 41% kam ho gaya. ML models 17 din ki jagah 3 din mein live.",
+          "cue": "3 cream stat cards pop: \"3× REVIEWS\", \"-41% APPROVAL\", \"17d → 3d ML LIVE\""
+        },
+        {
+          "t": "00:20–00:26",
+          "line": "But ek catch hai — jo sab miss kar rahe hain. Free lunch nahi mila.",
+          "cue": "Full-screen talking head emphasis (no split, no card) — terracotta lower word \"catch\""
+        },
+        {
+          "t": "00:26–00:34",
+          "line": "Unhe apna GPU setup 150% badhana pada. Server bill seedha 1.9% se 2.3% of NMV pahunch gaya. Speed sasti nahi aati.",
+          "cue": "16:9 blurred-fill server/GPU B-roll + animated bar 1.9% → 2.3% NMV + badge \"+150% GPU\""
+        },
+        {
+          "t": "00:34–00:40",
+          "line": "AI tumhari team chhoti karega ya server bill double? Comments mein apna take likho.",
+          "cue": "50/50 split CTA: cream top + IG comment bar + \"Team Chhoti vs Bill Double?\" card"
+        }
+      ],
+      "instagram": {
+        "caption": "Meesho ke 65% engineering pods ab sirf 1 engineer + AI agents chala rahe hain.\n\nQ2 FY27 letter ke hisaab se: productivity +171% (company-reported), code reviews 3×, approval time -41%, aur ML testing 17 din se seedha 3 din.\n\nCatch? GPU footprint +150% badhana pada — server cost 1.9% se 2.3% of NMV pahunch gayi.\n\nTumhara take kya hai — team chhoti hogi ya cloud bill double? Comments mein batao 👇",
+        "hashtags": [
+          "#TechNewsIndia",
+          "#Meesho",
+          "#AIAgents",
+          "#SoftwareEngineering",
+          "#AIUpdates"
+        ]
+      },
+      "youtube": {
+        "title": "Meesho Runs 65% of Tech Pods With AI Agents (The Catch) #Shorts",
+        "description": "Meesho Q2 FY27 shareholders letter ke according 65% engineering pods ab 1 engineer + AI agents se chal rahe hain — 3x code reviews, -41% approval time, ML models 17 din se 3 din mein live. Par +150% GPU capacity ke saath server costs 1.9% se 2.3% of NMV badh gayi.\n\nSource: Emergent News Desk / Analytics India Magazine (Dec 28, 2026).\n\n#Shorts #Meesho #TechNewsIndia #AIAgents #SoftwareEngineering",
+        "tags": [
+          "meesho ai agents",
+          "tech news india dec 2026",
+          "ai software engineering",
+          "hinglish tech news",
+          "ai replacing developers"
+        ],
+        "pinned_comment": "Honest batao: agar 1 senior dev + AI agents ek poori pod ka kaam kar sakte hain, toh fresher hiring ka kya hoga?"
+      },
+      "export_file": null,
+      "metrics": null
+    },
     {
       "id": "ep001",
       "title": "4 Ghante ki Reel Editing = ₹0 Auto AI Pipeline",
@@ -30,21 +112,57 @@
         "Messy raw video drop karo — ₹0 mein animated reel (Proof · YT)"
       ],
       "script": [
-        {"t": "00:00–04:39", "line": "Zyada tar creators ek 30-second reel edit karne mein chaar ghante laga dete hain.", "cue": "Act 1: Full-bleed + orbital rings behind hair + '4 hours just to / edit one reel?' → stacked '30-SEC REEL / 4 HOURS GONE'"},
-        {"t": "04:39–06:04", "line": "Maine woh bilkul band kar diya.", "cue": "Hard cut → Dark Bento 'No More' + stalled manual progress bar + 4.0h vs 0 min"},
-        {"t": "06:04–12:05", "line": "Ab main sirf apne phone par ek raw take record karta hoon — pauses aur mistakes ke saath.", "cue": "Chapter 'Raw Take': dot-wave envelope + SEG_01–06 audit log (5 retakes flagged CUT ✗)"},
-        {"t": "12:05–19:46", "line": "Google Drive mein drop karte hi mera AI silence kaat deta hai, face track karta hai, aur mere sar ke peeche animations laga deta hai.", "cue": "Chapter 'Auto Edit': AI Editor particle sphere + 4 nodes + red dead-air barrier"},
-        {"t": "19:46–22:01", "line": "Zero apps. Zero timeline. Zero rupaye.", "cue": "Chapter 'Zero Cost': 01 ZERO APPS · 02 ZERO TIMELINE · 03 ZERO RUPAYE (₹0)"},
-        {"t": "22:01–23:52", "line": "Setup chahiye toh follow karo.", "cue": "Chapter 'Get Setup': pulsing dashed emerald 'FOLLOW FOR THE SETUP →' banner"}
+        {
+          "t": "00:00–04:39",
+          "line": "Zyada tar creators ek 30-second reel edit karne mein chaar ghante laga dete hain.",
+          "cue": "Act 1: Full-bleed + orbital rings behind hair + '4 hours just to / edit one reel?' → stacked '30-SEC REEL / 4 HOURS GONE'"
+        },
+        {
+          "t": "04:39–06:04",
+          "line": "Maine woh bilkul band kar diya.",
+          "cue": "Hard cut → Dark Bento 'No More' + stalled manual progress bar + 4.0h vs 0 min"
+        },
+        {
+          "t": "06:04–12:05",
+          "line": "Ab main sirf apne phone par ek raw take record karta hoon — pauses aur mistakes ke saath.",
+          "cue": "Chapter 'Raw Take': dot-wave envelope + SEG_01–06 audit log (5 retakes flagged CUT ✗)"
+        },
+        {
+          "t": "12:05–19:46",
+          "line": "Google Drive mein drop karte hi mera AI silence kaat deta hai, face track karta hai, aur mere sar ke peeche animations laga deta hai.",
+          "cue": "Chapter 'Auto Edit': AI Editor particle sphere + 4 nodes + red dead-air barrier"
+        },
+        {
+          "t": "19:46–22:01",
+          "line": "Zero apps. Zero timeline. Zero rupaye.",
+          "cue": "Chapter 'Zero Cost': 01 ZERO APPS · 02 ZERO TIMELINE · 03 ZERO RUPAYE (₹0)"
+        },
+        {
+          "t": "22:01–23:52",
+          "line": "Setup chahiye toh follow karo.",
+          "cue": "Chapter 'Get Setup': pulsing dashed emerald 'FOLLOW FOR THE SETUP →' banner"
+        }
       ],
       "instagram": {
         "caption": "4 ghante ki reel editing? Maine bilkul band kar diya.\n\nSirf ek messy phone take Google Drive mein drop karta hoon — pauses aur 5 retakes ke saath.\nAI khud silence kaat deta hai (-17.1s), face track karta hai, aur dark-mode animations laga deta hai.\n\nZero apps. Zero timeline. ₹0.\n\nComment \"SETUP\" agar exact pipeline chahiye 👇",
-        "hashtags": ["#AIWorkflow", "#VideoEditingIndia", "#CodingReels", "#ContentCreatorIndia", "#AITools"]
+        "hashtags": [
+          "#AIWorkflow",
+          "#VideoEditingIndia",
+          "#CodingReels",
+          "#ContentCreatorIndia",
+          "#AITools"
+        ]
       },
       "youtube": {
         "title": "I Stopped Editing Reels Manually — ₹0 AI Pipeline #Shorts",
         "description": "Ek 30-second reel edit karne mein 4 ghante kyun lagana? Drop one raw take (with pauses & mistakes) in Google Drive and let an open-source AI pipeline cut silences, track your face, and render dark-mode animations at ₹0 cost.\n\nComment SETUP if you want the full breakdown.\n\n#Shorts #AI #VideoEditing #TechIndia #ContentCreation",
-        "tags": ["ai video editing", "reels automation", "hinglish tech", "youtube shorts workflow", "free video editor ai"],
+        "tags": [
+          "ai video editing",
+          "reels automation",
+          "hinglish tech",
+          "youtube shorts workflow",
+          "free video editor ai"
+        ],
         "pinned_comment": "Honest batao — ek 30s reel edit karne mein tumhe kitna time lagta hai? 30 min, 2 ghante, ya 4+?"
       },
       "export_file": "06_dark_terminal_bento.mp4",
