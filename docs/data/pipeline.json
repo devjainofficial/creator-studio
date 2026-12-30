@@ -6,7 +6,7 @@
     "language": "Hinglish (Roman) + English tech terms",
     "audience": "Indian creators, developers & AI builders",
     "niche": "AI workflows, breaking tech news & developer shortcuts",
-    "default_reference": "01_dark_terminal_bento",
+    "default_reference": "03_newsprint_marker",
     "drive_links": {
       "inbox": "https://drive.google.com/drive/folders/1rHM6b8y9fPXNHKIAFBAn3Ds1NOSFAlj5",
       "exports": "https://drive.google.com/drive/folders/1er1P7783x5Tfhr7DMGpWnCB-rcMiq9eO",
@@ -16,7 +16,7 @@
     },
     "publishing_mode": "Option A (1-tap copy) + Option B (YT/IG API scripts)"
   },
-  "updated_at": "2026-12-29",
+  "updated_at": "2026-12-30",
   "episodes": [
     {
       "id": "ep002",

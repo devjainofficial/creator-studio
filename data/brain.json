@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-29",
+  "updated_at": "2026-12-30",
   "page": {
     "name": "Creator Studio OS",
     "niche": "AI workflows, breaking tech news & developer shortcuts",
@@ -19,7 +19,7 @@
     ]
   },
   "style": {
-    "default_reference": "01_dark_terminal_bento",
+    "default_reference": "03_newsprint_marker",
     "secondary_reference": "02_cream_split_broll",
     "resolution": "1080x1920",
     "fps": 30,
@@ -70,7 +70,14 @@
     "vfr_to_cfr": 30,
     "color_range": "SDR yuv420p",
     "container_flags": "+faststart",
-    "qa_contact_sheet": "6-panel JPG inspected before approval"
+    "qa_contact_sheet": "6-panel JPG inspected before approval",
+    "eyeline_lock_yunet": true,
+    "alternating_zoom_range": "1.06x-1.18x",
+    "pre_cut_whoosh_ms": 120,
+    "audio_denoise": "highpass=f=85,afftdn=nf=-24",
+    "direct_audio_verify_hinglish": true,
+    "original_ref_first": true,
+    "style_lab_notes": "references/STYLE_LAB_NOTES.md"
   },
   "rejects": [],
   "rules": [
@@ -121,6 +128,24 @@
       "label": "Style reference exists in references/registry.json",
       "owner": "Snip",
       "severity": "blocker"
+    },
+    {
+      "id": "rule_original_ref_first",
+      "label": "Fetch exact original meme/reel clip (with audio for cold-open) or live webpage before any generic stock B-roll",
+      "owner": "Snip",
+      "severity": "blocker"
+    },
+    {
+      "id": "rule_hinglish_audio_verify",
+      "label": "Verify Hinglish transcript by listening directly to raw_16k.wav (never trust Whisper blindly for code-switched words)",
+      "owner": "Snip",
+      "severity": "blocker"
+    },
+    {
+      "id": "rule_eyeline_hidden_cuts",
+      "label": "Use YuNet smoothed eye-line tracking + alternating 1.06x-1.18x zoom + 120ms pre-cut whooshes to hide teleprompter cuts",
+      "owner": "Snip",
+      "severity": "warn"
     }
   ],
   "learned": [
