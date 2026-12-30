@@ -2,7 +2,20 @@
 
 A zero-slop, Katran-inspired personal **AI Content OS** built on **Google Antigravity + Google Drive (media) + GitHub Pages (live 9-module dashboard & mobile teleprompter) + Local Python 6-Agent Engine + Official IG/YT APIs** — with zero extra SaaS fees (₹0 stack).
 
-Live dashboard: **https://devjainofficial.github.io/creator-studio/**
+Live dashboard (static preview): **https://devjainofficial.github.io/creator-studio/**
+
+## Run the Full-Stack Live Engine (Real MP4s, Voiceover, SQLite, Scheduler & IG Webhook)
+```bash
+pip install -r requirements.txt
+# (Plus ffmpeg + Playwright Chromium via `bash setup.sh` or Docker)
+bash run_studio.sh
+# -> Open http://127.0.0.1:8000 (auto-switches UI to LIVE SERVER · SQLITE mode!)
+```
+- **Real Autonomous Batch (`⚡ Run Full Batch` / `POST /api/batch/run`):** Kestrel crawls live Hacker News + RSS AI feeds → Quill scripts Hinglish beats (zero-key factual engine, auto-upgrades to `gemini-helium` via `google-genai` when `GEMINI_API_KEY` is set) → Snip renders real `1080×1920` `30fps` `-14 LUFS` MP4 (`edge-tts` / `gTTS en-co.in` voiceover + royalty-free ambient music + word-highlighted captions + live article screenshot) → Chief runs `ffprobe`/`ebur128` QA + 6-panel contact sheet → Draft lands playable in **Needs You**.
+- **Real Uploads & Clipping:** Upload raw talking-head MP4s (`/api/auto-edit/upload`) or long video URLs/files (`/api/clips/url`, `/api/clips/upload`) for silence cuts, `-14 LUFS` mastering & 9:16 vertical clips.
+- **Real Meta Webhook (`/webhooks/instagram`):** Supports `GET` challenge verification (`META_VERIFY_TOKEN`) and `POST` HMAC-SHA256 (`META_APP_SECRET`) live keyword replies + DM logs in SQLite.
+- **Cloud Run-Ready:** Includes [`Dockerfile`](Dockerfile) (`uvicorn server.app:app --host 0.0.0.0 --port ${PORT:-8000}`).
+
 
 ## 6 Specialist Agents Working From One Shared Brain (`data/brain.json`)
 | Agent | Module | What It Owns |

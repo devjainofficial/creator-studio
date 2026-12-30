@@ -29,3 +29,11 @@ tmp/
 .DS_Store
 drive_config.json
 processed_ids.json
+
+# Live server runtime state & rendered media
+data/studio.db*
+media/
+exports/
+*.mp3
+*.zip
+

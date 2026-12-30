@@ -173,6 +173,41 @@ h3 { margin: 0 0 8px; font-size: 15px; letter-spacing: -0.015em; }
 .sync-banner[hidden] { display: none; }
 .sync-actions { display: flex; flex-wrap: wrap; gap: 8px; }
 
+/* Live Server Controls & Job Worker */
+.live-bar {
+  margin-top: 14px; padding: 11px 14px; border-radius: 13px;
+  background: color-mix(in srgb, var(--emerald) 10%, var(--surface));
+  border: 1px solid color-mix(in srgb, var(--emerald) 40%, var(--border));
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+  font-size: 12.5px;
+}
+.live-bar.static {
+  background: color-mix(in srgb, var(--blue) 9%, var(--surface));
+  border-color: color-mix(in srgb, var(--blue) 35%, var(--border));
+}
+.live-bar[hidden] { display: none; }
+.jobs-strip {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+  padding: 12px 14px; display: grid; gap: 10px;
+}
+.jobs-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.jobs-list { display: grid; gap: 8px; }
+.job-row {
+  background: var(--raised); border: 1px solid var(--border); border-radius: 10px;
+  padding: 9px 11px; display: grid; gap: 6px; font-size: 12.5px;
+}
+.video-preview-wrap {
+  display: grid; grid-template-columns: minmax(220px, 310px) 1fr; gap: 16px; align-items: start;
+}
+@media (max-width: 720px) { .video-preview-wrap { grid-template-columns: 1fr; } }
+.video-player {
+  width: 100%; aspect-ratio: 9 / 16; max-height: 460px; border-radius: 14px;
+  background: #000; border: 1px solid var(--border);
+}
+.sheet-img {
+  width: 100%; border-radius: 12px; border: 1px solid var(--border); background: #050507; display: block;
+}
+
 /* Tabs with CSS Anchor Positioning sliding underline */
 .tabs { margin-top: 16px; }
 .tablist {
