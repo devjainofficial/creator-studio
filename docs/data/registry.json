@@ -138,6 +138,34 @@
         "spec": "05_daylight_cove/REFERENCE_SPEC.md",
         "template": "05_daylight_cove/reference_template.py"
       }
+    },
+    {
+      "id": "06_kinetic_3d_editorial",
+      "name": "Kinetic 3D Editorial & Spiral Type (Conviction Breathing)",
+      "active": true,
+      "default": false,
+      "source_url": "https://github.com/devjainofficial/creator-studio/blob/main/references/06_kinetic_3d_editorial/REFERENCE_SPEC.md",
+      "source_creator": "Original — Creator Studio (kinetic-3d-director skill)",
+      "added_date": "2026-12-31",
+      "aspect_ratio": "9:16",
+      "resolution": "1080x1920",
+      "fps": 30,
+      "energy": "cinematic-3d",
+      "visual_density": "balanced (raw conviction hooks ↔ Three.js WebGL2 3D takeovers, bespoke art & live news carousels)",
+      "hook_type": "graded raw talking head w/ diagonal arc caption → live 3D torus/glass takeover + SVG spiral",
+      "best_for": [
+        "flagship Reels alternating raw conviction with full-screen 3D takeovers",
+        "conceptual metaphors paired with bespoke generated editorial art",
+        "news & culture receipts inside anti-halation 60-30-10 palettes",
+        "expressive SVG spiral, wave, cluster & crown-halo typography"
+      ],
+      "preview_sheet": "assets/ref_06_contact_sheet.jpg",
+      "safe_zone_note": "Keep SVG spiral/wave/crown paths clear of y=0..150 HUD pills and y=1660..1920 bottom UI; max 6 words per beat.",
+      "files": {
+        "spec": "06_kinetic_3d_editorial/REFERENCE_SPEC.md",
+        "template": "06_kinetic_3d_editorial/reference_template.py",
+        "palettes": "06_kinetic_3d_editorial/palettes.json"
+      }
     }
   ]
 }
