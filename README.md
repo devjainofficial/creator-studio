@@ -37,7 +37,7 @@ Unified hub CLI: `python3 scripts/studio.py {status|board|qa|sync|ask "..."}`
 5. **Clipping & Edit** — 4-track auto-edit timeline planner + client-side `.srt`/`.vtt`/Whisper `.json` viral clip scorer.
 6. **Performance** — Real 48h metrics logger + SVG views chart + Kestrel outlier radar + live YouTube Title/Thumb linter.
 7. **Ping (DMs)** — Live comment trigger simulator, anti-spam reply variants, and dry-run Meta API payload preview.
-8. **References** — Style reference library (`03_newsprint_marker` **DEFAULT**, `04_studio_cutout_motion`, `01_dark_terminal_bento`, `02_cream_split_broll`) + [`STYLE_LAB_NOTES.md`](references/STYLE_LAB_NOTES.md) (original-reference-first rule, Hinglish audio check, WCAG colors, hidden-teleprompter cuts).
+8. **References** — Style reference library (`03_newsprint_marker` **DEFAULT**, `05_daylight_cove`, `04_studio_cutout_motion`, `01_dark_terminal_bento`, `02_cream_split_broll`) + [`STYLE_LAB_NOTES.md`](references/STYLE_LAB_NOTES.md) (original-reference-first rule, Hinglish audio check, WCAG colors, hidden-teleprompter cuts).
 9. **Setup & Sync** — Option A (1-tap copy), Option B (IG/YT API scripts), bootstrap command, and 1-click JSON / ZIP export for local browser edits.
 
 > **Persistence note:** GitHub Pages is static. Browser edits (approvals, Brain lessons, carousel edits, Ping triggers, 48h metrics) save instantly to `localStorage` with an **Export JSON Bundle** banner whenever you want to commit them back to `data/`.

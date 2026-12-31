@@ -112,6 +112,32 @@
         "spec": "04_studio_cutout_motion/REFERENCE_SPEC.md",
         "template": "04_studio_cutout_motion/reference_template.py"
       }
+    },
+    {
+      "id": "05_daylight_cove",
+      "name": "Sunlit Daylight Cove Studio",
+      "active": true,
+      "default": false,
+      "source_url": "https://github.com/devjainofficial/creator-studio/blob/main/references/05_daylight_cove/REFERENCE_SPEC.md",
+      "source_creator": "Original — Creator Studio (approved 9.0s cove aesthetic)",
+      "added_date": "2026-12-31",
+      "aspect_ratio": "9:16",
+      "resolution": "1080x1920",
+      "fps": 30,
+      "energy": "bright-editorial",
+      "visual_density": "clean (warm limestone cove w/ soft gobos, directional cast wall shadows, matte-ink proof slabs)",
+      "hook_type": "asymmetric right-side daylight speaker w/ italic serif column & offset stone shadow card",
+      "best_for": [
+        "signature bright photography-studio look on every talking-head take",
+        "Ping-Pong rapid-fire Hinglish tech/news/sports proof reels",
+        "clean matte-ink & amber contrast stopping dark-mode feeds"
+      ],
+      "preview_sheet": "assets/ref_05_contact_sheet.jpg",
+      "safe_zone_note": "Keep editorial proof columns inside y=168..860 (alternating left/right opposite speaker); matte-ink captions anchored at y=1604.",
+      "files": {
+        "spec": "05_daylight_cove/REFERENCE_SPEC.md",
+        "template": "05_daylight_cove/reference_template.py"
+      }
     }
   ]
 }
