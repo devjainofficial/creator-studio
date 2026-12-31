@@ -89,25 +89,25 @@
     },
     {
       "id": "04_studio_cutout_motion",
-      "name": "Studio Cutout & Dark Glass Motion",
+      "name": "Living Studio Cutout & Glass Proofs",
       "active": true,
       "default": false,
       "source_url": "https://drive.google.com/file/d/1HepwornRe3OEKBoK39yBwyjv0PayPENw/view",
-      "source_creator": "PYNK (stepanvfx)",
+      "source_creator": "Original — Creator Studio (cutout principles inspired by PYNK)",
       "added_date": "2026-12-31",
       "aspect_ratio": "9:16",
       "resolution": "1080x1920",
       "fps": 30,
       "energy": "sleek-motion",
-      "visual_density": "high (portrait cutout + floating dark-glass UI + 3D folder + orbit node ring + light break)",
-      "hook_type": "stacked perspective B-roll cards + tilted stat badge behind talking-head cutout",
+      "visual_density": "high (5 dynamic studio worlds w/ gobos, daylight cyclorama shadow, cyber grid & glass proof slabs)",
+      "hook_type": "stacked frosted glass proof cards + volumetric loft gobos behind light-matched speaker cutout",
       "best_for": [
-        "AI tools, Claude/coding demos & creator workflows",
-        "messy home-wall takes upgraded to warm studio depth",
-        "high-retention motion graphics w/ full-frame editorial contrast breaks"
+        "upgrading bedroom/desk takes into multi-room studio lighting",
+        "Hinglish tech, news, coding & year-in-review visual storytelling",
+        "high-retention motion proofs w/ asymmetric cyclorama contrast breaks"
       ],
       "preview_sheet": "assets/ref_04_contact_sheet.jpg",
-      "safe_zone_note": "Keep UI motion showcase inside y=150..960 behind crown; frosted mono captions centered safely at y=1604 (above IG/YT bottom chrome).",
+      "safe_zone_note": "Keep behind-crown glass showcase inside y=110..960 (or left column x=54..526 during daylight cyclorama split); frosted mono captions at y=1604.",
       "files": {
         "spec": "04_studio_cutout_motion/REFERENCE_SPEC.md",
         "template": "04_studio_cutout_motion/reference_template.py"

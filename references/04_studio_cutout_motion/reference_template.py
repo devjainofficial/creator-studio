@@ -1,19 +1,18 @@
 #!/usr/bin/env python3
 """
-04_studio_cutout_motion — Studio Cutout & Dark Glass Motion Reference Template.
+04_studio_cutout_motion — Living Studio Worlds & Parallax Glass Proofs (Original v2).
 
-Style inspired by PYNK (`stepanvfx`) editorial motion-graphics reels:
-  - AI portrait background removal (silueta.onnx + Guided Filter edge lock + spill decontamination)
-  - Full-frame warm espresso-to-terracotta radial studio backdrop (#0E0A0B -> #58362D) w/ ambient bokeh
-  - True 4-layer depth compositing: studio backdrop (z=1) -> floating macOS glass UI & motion
-    graphics (z=2) -> eye-line-locked talking-head cutout overlapping lower bezel (z=3) ->
-    foreground cursor, badges, full-frame editorial break & frosted mono caption pill (z=4)
-  - Easing curves measured via Reanimate Mode B (ref_easing.py):
-      * Cards & CTA pill: back.out(1.7)   cubic-bezier(0.34, 1.56, 0.64, 1)
-      * Folder fan bloom: circ.out        cubic-bezier(0.075, 0.82, 0.165, 1)
-      * Series stamps:    expo.out        cubic-bezier(0.19, 1, 0.22, 1)
-      * macOS window:     easeOutCubic    cubic-bezier(0.33, 1, 0.68, 1)
-      * Orbit node ring:  back.inOut(1.7) cubic-bezier(0.68, -0.6, 0.32, 1.6)
+Core visual principles (not a surface clone of external references):
+  1. AI Portrait Matting (z=3): silueta.onnx + Guided Filter edge lock + spill cleanup frees
+     the speaker from messy room walls into an unbounded 1080x1920 studio volume.
+  2. Multi-World Living Studio Backdrops (z=1): Diagonal volumetric light gobos, curved daylight
+     cyclorama walls, 3D perspective cyber grids, and shifting room hues synced per beat.
+  3. Dynamic Relighting + True Wall Shadow: Speaker key color grade & silhouette rim glow adapt
+     automatically per studio world (#7DD3FC slate -> #F59E0B amber -> real cast shadow on
+     #F6F3EC daylight cyclorama -> #38BDF8 cyber -> #FFBE0B emerald-gold finale).
+  4. Parallax Glass Proof Slabs (z=2 & z=4): Floating 3D translucent evidence cards, 365-day
+     progress beams, giant behind-head watermark typography, off-center cyclorama composition,
+     real captured B-roll loops, and adaptive frosted mono captions (y=1604).
 """
 from __future__ import annotations
 
@@ -53,9 +52,9 @@ MEME_MP4 = EP / "broll_v2/hook_meme_clean.mp4"
 
 OUT_MP4 = Path("/home/antigravity/raw-video-studio/references/04_studio_cutout_motion/sample_output.mp4")
 OUT_SHEET = Path("/home/antigravity/creator-studio/references/04_studio_cutout_motion/contact_sheet.jpg")
-OV_DIR = RUN / "work/ov_studio_04"
+OV_DIR = RUN / "work/ov_living_studio_04"
 
-# Exact speech words synced to ep_new_run clean_cut_1200.mp4 (16.83s, 505 frames)
+# Exact word timestamps synced to ep_new_run clean_cut_1200.mp4 (16.83s, 505 frames)
 WORDS = [
     {"w": "bhai,", "s": 0.16, "e": 0.42}, {"w": "saal", "s": 0.42, "e": 0.64},
     {"w": "ke", "s": 0.64, "e": 0.76}, {"w": "start", "s": 0.76, "e": 1.06},
@@ -111,7 +110,6 @@ def build_chunks() -> list[dict]:
         out.append({
             "s": ws[0]["s"],
             "e": min(nxt_s, ws[-1]["e"] + 0.30),
-            "text": " ".join(x["w"] for x in ws),
             "words": ws,
         })
     return out
@@ -146,13 +144,10 @@ def load_or_compute_masks(video_path: Path, cache_path: Path) -> np.ndarray:
     cap.release()
     n = len(frames)
     keys = {}
-    for i in range(0, n, 2):
-        rgb = cv2.cvtColor(frames[i], cv2.COLOR_BGR2RGB).astype(np.float32) / 255.0
-        inp = ((cv2.resize(rgb, (320, 320), interpolation=cv2.INTER_AREA) - mean) / std).transpose(2, 0, 1)[None, ...]
-        out = sess.run(None, {in_name: inp.astype(np.float32)})[0][0, 0]
-        keys[i] = ((out - out.min()) / max(float(out.max() - out.min()), 1e-6)).astype(np.float32)
-    if (n - 1) not in keys:
-        i = n - 1
+    key_indices = list(range(0, n, 2))
+    if key_indices[-1] != n - 1:
+        key_indices.append(n - 1)
+    for i in key_indices:
         rgb = cv2.cvtColor(frames[i], cv2.COLOR_BGR2RGB).astype(np.float32) / 255.0
         inp = ((cv2.resize(rgb, (320, 320), interpolation=cv2.INTER_AREA) - mean) / std).transpose(2, 0, 1)[None, ...]
         out = sess.run(None, {in_name: inp.astype(np.float32)})[0][0, 0]
@@ -225,74 +220,164 @@ def cover_fit(fr: np.ndarray, tw: int, th: int, zoom: float = 1.0, yb: float = 0
     return r[y0:y0 + th, x0:x0 + tw]
 
 
-def build_studio_backdrop() -> tuple[np.ndarray, list[dict]]:
-    """Full-frame #0E0A0B obsidian perimeter with warm radial #58362D terracotta spotlight."""
+def _gobo_mask(angle_deg: float, bands: int = 4, blur_k: int = 81) -> np.ndarray:
+    """Soft architectural window blind / diagonal studio light-ray gobo mask."""
     yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
-    # Key halo behind speaker head & shoulders
-    d_low = np.sqrt(((xx - W * 0.50) / (W * 0.62)) ** 2 + ((yy - H * 0.68) / (H * 0.34)) ** 2)
-    glow_low = np.exp(-1.55 * (d_low ** 2))
-    # Secondary subtle ambient lift behind upper motion stage
-    d_up = np.sqrt(((xx - W * 0.50) / (W * 0.72)) ** 2 + ((yy - H * 0.27) / (H * 0.28)) ** 2)
-    glow_up = 0.52 * np.exp(-1.80 * (d_up ** 2))
-    glow = np.clip(glow_low + glow_up * 0.75, 0.0, 1.0)
+    rad = np.deg2rad(angle_deg)
+    proj = (xx * np.cos(rad) + yy * np.sin(rad)) / 360.0
+    wave = np.sin(proj * np.pi * bands)
+    mask = np.clip((wave - 0.15) * 1.4, 0.0, 1.0)
+    # Taper gobo fade toward edges so center/upper diagonal reads softly
+    fade = np.exp(-(((xx - W * 0.45) / (W * 0.65)) ** 2 + ((yy - H * 0.35) / (H * 0.55)) ** 2))
+    m = cv2.GaussianBlur(mask * fade, (blur_k, blur_k), 0)
+    return m[..., None]
 
-    # Subtle radial grain/vignette (#0E0A0B BGR=(11,10,14) -> #5B382D BGR=(45,56,91))
-    bg = np.zeros((H, W, 3), dtype=np.float32)
-    bg[..., 0] = 11.0 + glow * (45.0 - 11.0)
-    bg[..., 1] = 10.0 + glow * (56.0 - 10.0)
-    bg[..., 2] = 14.0 + glow * (91.0 - 14.0)
 
-    # Deterministic floating warm ambient bokeh dust specs
-    rng = np.random.default_rng(42)
-    particles = []
-    for _ in range(34):
-        particles.append({
+def build_living_worlds() -> tuple[dict[str, np.ndarray], list[dict]]:
+    """Pre-render 5 distinct volumetric studio backdrops instead of one static gradient."""
+    yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
+    gobo = _gobo_mask(-32.0, bands=3, blur_k=101)
+
+    def make_radial(cx: float, cy: float, rx: float, ry: float, p: float = 1.65) -> np.ndarray:
+        d = np.sqrt(((xx - cx) / rx) ** 2 + ((yy - cy) / ry) ** 2)
+        return np.exp(-p * (d ** 2))[..., None]
+
+    # World A: Slate Architectural Loft (Cool #0B0E14 base + #213454 window rays & shoulder key)
+    b_slate = np.full((H, W, 3), [20, 14, 11], dtype=np.float32)
+    r_s1 = make_radial(W * 0.50, H * 0.68, W * 0.62, H * 0.36)
+    r_s2 = make_radial(W * 0.50, H * 0.25, W * 0.72, H * 0.30)
+    b_slate += r_s1 * np.array([68, 42, 22]) + r_s2 * np.array([50, 30, 18]) + gobo * np.array([48, 34, 20])
+    # Faint architectural wall pillar depth verticals
+    for px in (180, 540, 900):
+        b_slate[:, max(0, px - 2):min(W, px + 2)] += np.array([10, 7, 5], dtype=np.float32)
+
+    # World B: Warm Espresso & Amber Cinema Studio (#120B09 -> #522719 + concentric light rings)
+    b_amber = np.full((H, W, 3), [9, 11, 18], dtype=np.float32)
+    r_a1 = make_radial(W * 0.50, H * 0.66, W * 0.60, H * 0.35)
+    r_a2 = make_radial(W * 0.50, H * 0.28, W * 0.65, H * 0.26)
+    b_amber += r_a1 * np.array([22, 46, 86]) + r_a2 * np.array([26, 48, 92]) + gobo * np.array([16, 36, 62])
+    amb_u8 = np.clip(b_amber, 0, 255).astype(np.uint8)
+    for rr in (280, 440, 620):
+        cv2.circle(amb_u8, (W // 2, 560), rr, (32, 42, 68), 2, cv2.LINE_AA)
+    b_amber = amb_u8.astype(np.float32)
+
+    # World C: Sunlit Warm Stone Cyclorama (#F6F3EC -> #E2D9C6 cove horizon + silky softbox)
+    cove = np.clip((yy - H * 0.68) / (H * 0.32), 0.0, 1.0)
+    floor_curve = np.exp(-(((yy - H * 0.78) / 160.0) ** 2))[..., None]
+    softbox = make_radial(W * 0.72, H * 0.28, W * 0.98, H * 0.80, 0.85)
+    b_cyclo = np.full((H, W, 3), [230, 237, 241], dtype=np.float32)  # Unclipped warm stone BGR
+    b_cyclo -= cove[..., None] * np.array([26, 23, 18])
+    b_cyclo -= floor_curve * np.array([15, 14, 11])
+    b_cyclo += softbox * np.array([8, 8, 7])
+
+    # World D: Cyber Midnight Indigo Perspective Stage (#070B18 -> #162447 + wireframe floor)
+    b_cyber = np.full((H, W, 3), [24, 11, 7], dtype=np.float32)
+    r_c1 = make_radial(W * 0.50, H * 0.66, W * 0.58, H * 0.36)
+    r_c2 = make_radial(W * 0.50, H * 0.28, W * 0.66, H * 0.28)
+    b_cyber += r_c1 * np.array([92, 42, 18]) + r_c2 * np.array([104, 48, 20])
+    # Draw crisp perspective floor lines receding to horizon (540, 880)
+    cyb_u8 = np.clip(b_cyber, 0, 255).astype(np.uint8)
+    vx, vy = W // 2, 880
+    for fx in range(-900, W + 901, 220):
+        cv2.line(cyb_u8, (vx, vy), (fx, H), (75, 42, 22), 1, cv2.LINE_AA)
+    for gy in (940, 1020, 1140, 1300, 1520, 1780):
+        cv2.line(cyb_u8, (0, gy), (W, gy), (62, 36, 18), 1, cv2.LINE_AA)
+    b_cyber = cyb_u8.astype(np.float32)
+
+    # World E: Emerald-Gold Finale Studio (#061412 -> #134E4A + warm #FFBE0B upper glow)
+    b_fin = np.full((H, W, 3), [18, 20, 6], dtype=np.float32)
+    r_f1 = make_radial(W * 0.50, H * 0.64, W * 0.60, H * 0.36)
+    r_f2 = make_radial(W * 0.50, H * 0.23, W * 0.52, H * 0.22, 2.0)
+    b_fin += r_f1 * np.array([62, 72, 18]) + r_f2 * np.array([28, 72, 92]) + gobo * np.array([24, 34, 22])
+
+    worlds = {
+        "slate": np.clip(b_slate, 0, 255).astype(np.uint8),
+        "amber": np.clip(b_amber, 0, 255).astype(np.uint8),
+        "cyclo": np.clip(b_cyclo, 0, 255).astype(np.uint8),
+        "cyber": np.clip(b_cyber, 0, 255).astype(np.uint8),
+        "finale": np.clip(b_fin, 0, 255).astype(np.uint8),
+    }
+
+    rng = np.random.default_rng(77)
+    particles = [
+        {
             "x": float(rng.uniform(40, W - 40)),
             "y": float(rng.uniform(40, H - 40)),
             "r": float(rng.uniform(1.3, 3.0)),
-            "vy": float(rng.uniform(-16.0, -5.0)),
-            "vx": float(rng.uniform(-4.0, 4.0)),
-            "a": float(rng.uniform(0.18, 0.55)),
-        })
-    return np.clip(bg, 0, 255).astype(np.uint8), particles
+            "vy": float(rng.uniform(-18.0, -6.0)),
+            "vx": float(rng.uniform(-5.0, 5.0)),
+            "a": float(rng.uniform(0.18, 0.52)),
+        }
+        for _ in range(36)
+    ]
+    return worlds, particles
 
 
-def draw_bokeh(canvas: np.ndarray, particles: list[dict], t: float) -> np.ndarray:
-    out = canvas.copy()
-    for p in particles:
-        px = int((p["x"] + p["vx"] * t) % W)
-        py = int((p["y"] + p["vy"] * t) % H)
-        a = p["a"] * (0.7 + 0.3 * np.sin(t * 2.2 + p["x"]))
-        col = (int(198 * a), int(218 * a), int(245 * a))
-        r = max(1, int(round(p["r"])))
-        cv2.circle(out, (px, py), r, col, -1, cv2.LINE_AA)
-    return out
+def _smoothstep(edge0: float, edge1: float, x: float) -> float:
+    t = min(1.0, max(0.0, (x - edge0) / max(1e-6, edge1 - edge0)))
+    return t * t * (3.0 - 2.0 * t)
 
 
-def paste_rounded_card(
+def sample_world(worlds: dict[str, np.ndarray], particles: list[dict], t: float) -> tuple[np.ndarray, dict]:
+    """Return active backdrop image (with smooth world crossfade) and light-matching parameters."""
+    if t < 3.70:
+        w = worlds["slate"].copy()
+        cfg = {"grade": "cool", "rim": (250, 210, 125), "bokeh": (250, 215, 160), "dark_bg": True, "shadow": False}
+    elif t < 3.94:
+        k = _smoothstep(3.70, 3.94, t)
+        w = cv2.addWeighted(worlds["slate"], 1.0 - k, worlds["amber"], k, 0.0)
+        cfg = {"grade": "amber", "rim": (80, 175, 245), "bokeh": (120, 200, 255), "dark_bg": True, "shadow": False}
+    elif t < 8.15:
+        w = worlds["amber"].copy()
+        cfg = {"grade": "amber", "rim": (80, 175, 245), "bokeh": (130, 195, 255), "dark_bg": True, "shadow": False}
+    elif t < 10.05:
+        k = _smoothstep(8.15, 8.23, t)
+        w = cv2.addWeighted(worlds["amber"], 1.0 - k, worlds["cyclo"], k, 0.0) if k < 1.0 else worlds["cyclo"].copy()
+        cfg = {"grade": "daylight", "rim": (200, 200, 200), "bokeh": (180, 190, 210), "dark_bg": False, "shadow": True}
+    elif t < 10.25:
+        k = _smoothstep(10.05, 10.25, t)
+        w = cv2.addWeighted(worlds["cyclo"], 1.0 - k, worlds["cyber"], k, 0.0)
+        cfg = {"grade": "cyber", "rim": (248, 190, 56), "bokeh": (250, 210, 110), "dark_bg": True, "shadow": False}
+    elif t < 15.15:
+        w = worlds["cyber"].copy()
+        cfg = {"grade": "cyber", "rim": (248, 190, 56), "bokeh": (250, 210, 110), "dark_bg": True, "shadow": False}
+    elif t < 15.38:
+        k = _smoothstep(15.15, 15.38, t)
+        w = cv2.addWeighted(worlds["cyber"], 1.0 - k, worlds["finale"], k, 0.0)
+        cfg = {"grade": "gold", "rim": (60, 205, 255), "bokeh": (110, 220, 255), "dark_bg": True, "shadow": False}
+    else:
+        w = worlds["finale"].copy()
+        cfg = {"grade": "gold", "rim": (60, 205, 255), "bokeh": (110, 220, 255), "dark_bg": True, "shadow": False}
+
+    if cfg["dark_bg"]:
+        bcol = cfg["bokeh"]
+        for p in particles:
+            px = int((p["x"] + p["vx"] * t) % W)
+            py = int((p["y"] + p["vy"] * t) % H)
+            a = p["a"] * (0.7 + 0.3 * np.sin(t * 2.4 + p["x"]))
+            cv2.circle(w, (px, py), max(1, int(round(p["r"]))), (int(bcol[0] * a), int(bcol[1] * a), int(bcol[2] * a)), -1, cv2.LINE_AA)
+    return w, cfg
+
+
+def paste_glass_card(
     canvas: np.ndarray, fr: np.ndarray, x: int, y: int, w: int, h: int,
-    radius: int = 24, angle: float = 0.0, border_bgr=(210, 210, 215), border_a: float = 0.16,
-    glow_bgr=(85, 123, 216), glow_a: float = 0.20,
+    radius: int = 22, angle: float = 0.0, accent_bgr=(248, 190, 56), border_a: float = 0.38,
 ) -> np.ndarray:
+    """Floating frosted-bezel proof card with specular rim & ambient shadow."""
     resized = cv2.resize(fr, (w, h), interpolation=cv2.INTER_AREA)
     pad = 44
     cw, ch = w + pad * 2, h + pad * 2
     im = Image.new("RGBA", (cw, ch), (0, 0, 0, 0))
     d = ImageDraw.Draw(im)
-    if glow_a > 0:
-        d.rounded_rectangle(
-            [pad - 8, pad + 8, pad + w + 8, pad + h + 18],
-            radius=radius + 6,
-            fill=(0, 0, 0, int(145 * min(1.0, glow_a * 3.0))),
-        )
+    d.rounded_rectangle([pad - 6, pad + 10, pad + w + 6, pad + h + 20], radius=radius + 4, fill=(0, 0, 0, 128))
     m = Image.new("L", (w, h), 0)
     ImageDraw.Draw(m).rounded_rectangle([0, 0, w - 1, h - 1], radius=radius, fill=255)
     vid = Image.fromarray(cv2.cvtColor(resized, cv2.COLOR_BGR2RGB)).convert("RGBA")
     vid.putalpha(m)
     im.paste(vid, (pad, pad), vid)
     if border_a > 0:
-        brgb = (border_bgr[2], border_bgr[1], border_bgr[0], int(255 * border_a))
-        d.rounded_rectangle([pad, pad, pad + w - 1, pad + h - 1], radius=radius, outline=brgb, width=2)
+        brgb = (accent_bgr[2], accent_bgr[1], accent_bgr[0], int(255 * border_a))
+        d.rounded_rectangle([pad, pad, pad + w - 1, pad + h - 1], radius=radius, outline=brgb, width=3)
     if abs(angle) > 0.05:
         im = im.rotate(angle, resample=Image.Resampling.BICUBIC, expand=True)
     arr = np.array(im)
@@ -314,76 +399,105 @@ def paste_rounded_card(
 
 def composite_speaker_cutout(
     canvas: np.ndarray, ufr: np.ndarray, mask600: np.ndarray,
-    ex: float, ey: float, t: float, zoom: float = 1.0,
+    ex: float, ey: float, cfg: dict, zoom: float = 1.0, offset_x: int = 0,
 ) -> np.ndarray:
     """
-    True depth speaker cutout compositing:
-      - Lock eye_x horizontally at 540px inside target 1000x1000 lower stage
-      - Color-decontaminate bright wall spill using foreground dilation inside alpha transition band
-      - Apply warm 2900K studio color grade + subtle #D87B55 rim highlight on outer silhouette
-      - Smooth downward chest vignette feather over y=1740..1920 into studio floor #0E0A0B
+    True dynamic light-matched speaker cutout:
+      - Eye-line horizontally stabilized around (540 + offset_x)
+      - Spill decontamination strips room-wall borders cleanly on BOTH dark studios and bright cyclorama
+      - Grade & silhouette rim light match active room lighting (ice-cyan, warm-amber, daylight, cyber, gold)
+      - Casts a genuine soft wall shadow onto #F6F3EC cyclorama during Beat 4
     """
     sh, sw = ufr.shape[:2]
     alpha1200 = cv2.resize(mask600.astype(np.float32) / 255.0, (sw, sh), interpolation=cv2.INTER_LINEAR)
-    # Feather top 6 rows of source slightly if hair brushes y=0 to avoid flat crop line
-    top_fade = np.linspace(0.0, 1.0, 8, dtype=np.float32)[:, None]
-    alpha1200[:8, :] *= top_fade
+    alpha1200[:8, :] *= np.linspace(0.0, 1.0, 8, dtype=np.float32)[:, None]
 
-    # Center person horizontally using tracked eye coordinate (eliminates sideways weave)
-    # Keep bottom anchored so shoulders/arms sit solidly in bottom half of frame
     cw = max(860, int(round(sw / zoom)))
     x0 = max(0, min(sw - cw, int(round(ex - 0.50 * cw))))
-    y0 = 0
     ch = cw
+    y0 = 0
     if y0 + ch > sh:
         y0 = sh - ch
 
-    crop_bgr = ufr[y0:y0 + ch, x0:x0 + cw]
-    crop_a = alpha1200[y0:y0 + ch, x0:x0 + cw]
-
-    # Place speaker cleanly inside lower stage: crown starts at ~y=990px (clears Card 3 text & kisses macOS bezel!)
     tw, th = 930, 930
     dy = H - th  # 990
-    dx = (W - tw) // 2  # 75
+    dx = ((W - tw) // 2) + offset_x
 
-    fg = cv2.resize(crop_bgr, (tw, th), interpolation=cv2.INTER_CUBIC)
-    a = cv2.resize(crop_a, (tw, th), interpolation=cv2.INTER_CUBIC)
+    fg = cv2.resize(ufr[y0:y0 + ch, x0:x0 + cw], (tw, th), interpolation=cv2.INTER_CUBIC)
+    a = cv2.resize(alpha1200[y0:y0 + ch, x0:x0 + cw], (tw, th), interpolation=cv2.INTER_CUBIC)
+    # Close tiny lower-sleeve cloth fold gaps cleanly while keeping hair/fingers crisp
+    kc = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (15, 15))
+    split_y = int(th * 0.66)
+    a[split_y:, :] = np.maximum(a[split_y:, :], cv2.morphologyEx(a[split_y:, :], cv2.MORPH_CLOSE, kc))
 
-    # Edge decontamination (kills bright wall outline)
+    # Color decontamination in semi-transparent boundary
     k = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (11, 11))
     dil = cv2.dilate(fg, k).astype(np.float32)
     band = ((a > 0.03) & (a < 0.88)).astype(np.float32)[..., None]
-    fg_f = fg.astype(np.float32) * (1.0 - band * 0.80) + dil * (band * 0.80)
+    fg_f = fg.astype(np.float32) * (1.0 - band * 0.82) + dil * (band * 0.82)
 
-    # Studio 2900K warm grade so speaker skin/sweatshirt harmonizes with terracotta halo
-    fg_f[..., 2] = np.clip(fg_f[..., 2] * 1.05 + 4.0, 0, 255)
-    fg_f[..., 1] = np.clip(fg_f[..., 1] * 1.00 + 1.0, 0, 255)
-    fg_f[..., 0] = np.clip(fg_f[..., 0] * 0.89, 0, 255)
+    grade = cfg["grade"]
+    if grade == "cool":
+        fg_f[..., 0] = np.clip(fg_f[..., 0] * 1.05 + 3.0, 0, 255)
+        fg_f[..., 2] = np.clip(fg_f[..., 2] * 0.96, 0, 255)
+    elif grade in ("amber", "gold"):
+        fg_f[..., 2] = np.clip(fg_f[..., 2] * 1.06 + 4.0, 0, 255)
+        fg_f[..., 0] = np.clip(fg_f[..., 0] * 0.88, 0, 255)
+    elif grade == "cyber":
+        fg_f[..., 0] = np.clip(fg_f[..., 0] * 1.07 + 4.0, 0, 255)
+        fg_f[..., 1] = np.clip(fg_f[..., 1] * 1.02, 0, 255)
+        fg_f[..., 2] = np.clip(fg_f[..., 2] * 0.94, 0, 255)
+    else:  # daylight cyclorama — crisp neutral contrast lift
+        fg_f = np.clip((fg_f - 128.0) * 1.05 + 132.0, 0, 255)
 
-    # Warm terracotta key rim glow along silhouette edge
-    blur_a = cv2.GaussianBlur(a, (9, 9), 0)
-    rim = np.clip((a - blur_a) * 1.6, 0.0, 0.50)[..., None]
-    fg_f[..., 2] = np.clip(fg_f[..., 2] + rim[..., 0] * 85.0, 0, 255)
-    fg_f[..., 1] = np.clip(fg_f[..., 1] + rim[..., 0] * 42.0, 0, 255)
-    fg_f[..., 0] = np.clip(fg_f[..., 0] + rim[..., 0] * 24.0, 0, 255)
+    # Outer edge rim glow (dark studios only; on bright daylight wall, use clean soft cast shadow instead)
+    if cfg["dark_bg"]:
+        blur_a = cv2.GaussianBlur(a, (9, 9), 0)
+        rim = np.clip((a - blur_a) * 1.75, 0.0, 0.55)
+        rb, rg, rr = cfg["rim"]
+        fg_f[..., 0] = np.clip(fg_f[..., 0] + rim * (rb * 0.42), 0, 255)
+        fg_f[..., 1] = np.clip(fg_f[..., 1] + rim * (rg * 0.42), 0, 255)
+        fg_f[..., 2] = np.clip(fg_f[..., 2] + rim * (rr * 0.42), 0, 255)
 
-    # Bottom floor fade (y=1760..1920 softens torso smoothly into dark floor)
+    # Bottom chest vignette feather
     fade_y = np.ones((th, 1), dtype=np.float32)
-    fade_rows = 170
-    fade_y[-fade_rows:, 0] = np.linspace(1.0, 0.08, fade_rows, dtype=np.float32)
-    # Darken lower shirt slightly toward floor like studio key light falloff
-    lum_fade = np.ones((th, 1, 1), dtype=np.float32)
-    lum_fade[-240:, 0, 0] = np.linspace(1.0, 0.42, 240, dtype=np.float32)
-    fg_f *= lum_fade
+    fade_rows = 160 if cfg["dark_bg"] else 90
+    fade_y[-fade_rows:, 0] = np.linspace(1.0, 0.12 if cfg["dark_bg"] else 0.72, fade_rows, dtype=np.float32)
+    if cfg["dark_bg"]:
+        lum_fade = np.ones((th, 1, 1), dtype=np.float32)
+        lum_fade[-220:, 0, 0] = np.linspace(1.0, 0.48, 220, dtype=np.float32)
+        fg_f *= lum_fade
     a = np.clip(a * fade_y, 0.0, 1.0)
 
     out = canvas.copy()
-    # Soft ambient occlusion shadow cast behind person onto UI bezel edge
-    shadow_a = cv2.GaussianBlur(a, (35, 35), 0)[..., None] * 0.36
-    dst = out[dy:dy + th, dx:dx + tw].astype(np.float32)
-    dst = dst * (1.0 - shadow_a)
-    comp = fg_f * a[..., None] + dst * (1.0 - a[..., None])
-    out[dy:dy + th, dx:dx + tw] = np.clip(comp, 0, 255).astype(np.uint8)
+    # Clip safely when offset_x shifts speaker near right margin
+    sx0 = max(0, -dx)
+    sy0 = max(0, -dy)
+    dx0 = max(0, dx)
+    dy0 = max(0, dy)
+    sx1 = min(tw, W - dx)
+    sy1 = min(th, H - dy)
+    if sx1 <= sx0 or sy1 <= sy0:
+        return out
+
+    # Real soft directional cast shadow onto bright daylight cyclorama wall
+    if cfg["shadow"]:
+        sh_a = cv2.GaussianBlur(a, (61, 61), 0) * 0.24
+        # Offset cast shadow (-28px left, +16px down) away from upper-right softbox
+        sh_shift = np.zeros_like(sh_a)
+        sh_shift[16:, :-28] = sh_a[:-16, 28:]
+        sub_sh = sh_shift[sy0:sy1, sx0:sx1, None]
+        wall = out[dy0:dy0 + (sy1 - sy0), dx0:dx0 + (sx1 - sx0)].astype(np.float32)
+        out[dy0:dy0 + (sy1 - sy0), dx0:dx0 + (sx1 - sx0)] = np.clip(wall * (1.0 - sub_sh), 0, 255).astype(np.uint8)
+    else:
+        sub_ao = (cv2.GaussianBlur(a, (35, 35), 0)[sy0:sy1, sx0:sx1, None]) * 0.36
+        wall = out[dy0:dy0 + (sy1 - sy0), dx0:dx0 + (sx1 - sx0)].astype(np.float32)
+        out[dy0:dy0 + (sy1 - sy0), dx0:dx0 + (sx1 - sx0)] = np.clip(wall * (1.0 - sub_ao), 0, 255).astype(np.uint8)
+
+    sub_fg = fg_f[sy0:sy1, sx0:sx1]
+    sub_a = a[sy0:sy1, sx0:sx1, None]
+    dst = out[dy0:dy0 + (sy1 - sy0), dx0:dx0 + (sx1 - sx0)].astype(np.float32)
+    out[dy0:dy0 + (sy1 - sy0), dx0:dx0 + (sx1 - sx0)] = np.clip(sub_fg * sub_a + dst * (1.0 - sub_a), 0, 255).astype(np.uint8)
     return out
 
 
@@ -396,7 +510,7 @@ def blend_bgra(dst: np.ndarray, ov: np.ndarray) -> np.ndarray:
 
 def build_html(chunks: list[dict]) -> str:
     tpl = """<!DOCTYPE html><html><head><meta charset="UTF-8"><style>
-@font-face { font-family:'Playfair Display'; font-weight:600; src:url('/vendor/node_modules/@fontsource/playfair-display/files/playfair-display-latin-600-normal.woff2') format('woff2'); }
+@font-face { font-family:'Playfair Display'; font-weight:700; src:url('/vendor/node_modules/@fontsource/playfair-display/files/playfair-display-latin-700-normal.woff2') format('woff2'); }
 @font-face { font-family:'Playfair Display'; font-weight:700; font-style:italic; src:url('/vendor/node_modules/@fontsource/playfair-display/files/playfair-display-latin-700-italic.woff2') format('woff2'); }
 @font-face { font-family:'Inter'; font-weight:600; src:url('/vendor/node_modules/@fontsource/inter/files/inter-latin-600-normal.woff2') format('woff2'); }
 @font-face { font-family:'Inter'; font-weight:700; src:url('/vendor/node_modules/@fontsource/inter/files/inter-latin-700-normal.woff2') format('woff2'); }
@@ -404,239 +518,107 @@ def build_html(chunks: list[dict]) -> str:
 @font-face { font-family:'JetBrains Mono'; font-weight:500; src:url('/vendor/node_modules/@fontsource/jetbrains-mono/files/jetbrains-mono-latin-500-normal.woff2') format('woff2'); }
 @font-face { font-family:'JetBrains Mono'; font-weight:700; src:url('/vendor/node_modules/@fontsource/jetbrains-mono/files/jetbrains-mono-latin-700-normal.woff2') format('woff2'); }
 
-:root {
-  --coral:#D87B55; --coral-bright:#E48C68; --pink:#F279A6;
-  --glass:#222020; --glass2:#1B1919; --border:rgba(255,255,255,0.11);
-  --paper:#F4F4F4; --ink:#141413; --violet:#7C3AED;
-}
+:root { --sky:#38BDF8; --ice:#7DD3FC; --amber:#F59E0B; --gold:#FFBE0B; --red:#EF4444; --ink:#141413; --paper:#FAF7F2; }
 * { box-sizing:border-box; }
-html,body { width:1080px; height:1920px; margin:0; overflow:hidden; background:transparent; font-family:'Inter',sans-serif; color:#F6F4F2; }
+html,body { width:1080px; height:1920px; margin:0; overflow:hidden; background:transparent; font-family:'Inter',sans-serif; color:#F8FAFC; }
 .serif { font-family:'Playfair Display',serif; }
 .mono { font-family:'JetBrains Mono',monospace; }
 
-/* ====== BACK LAYER (z < speaker cutout) ====== */
-#layerBack { position:absolute; inset:0; }
+#layerBack, #layerFront { position:absolute; inset:0; }
 
-/* Beat 1 (0.0-3.7s): Perspective Card Stack Shell + Glowing Coral Accent Frame */
-#stackCardsBack { position:absolute; left:0; top:0; right:0; height:1050px; opacity:0; }
-.stack-glow { position:absolute; left:180px; top:220px; width:720px; height:640px; border-radius:40px; background:radial-gradient(circle, rgba(216,123,85,0.22), transparent 70%); filter:blur(26px); }
+/* Beat 1 (0-3.7s): Glass Loft Chips Behind Cards */
+#b1Tag { position:absolute; left:68px; top:112px; display:flex; align-items:center; gap:12px; opacity:0; }
+.ch-pill { padding:8px 18px; border-radius:999px; background:rgba(15,23,42,0.78); border:1.5px solid rgba(125,211,252,0.45); color:#E0F2FE; font-size:18px; font-weight:700; letter-spacing:1px; }
+#verdictTag { position:absolute; left:666px; top:166px; padding:14px 24px; border-radius:18px; background:rgba(15,23,42,0.90); border:1.5px solid rgba(125,211,252,0.45); box-shadow:0 20px 44px rgba(0,0,0,0.55); transform:rotate(6deg); opacity:0; text-align:center; }
 
-/* Beat 2 (3.7-5.6s): 3D Terracotta Interactive Folder Bloom */
-#folderWrap { position:absolute; left:50%; top:430px; width:460px; height:360px; transform:translate(-50%,0); opacity:0; }
-.fld-ring { position:absolute; left:50%; top:50%; width:400px; height:400px; margin:-200px 0 0 -200px; border-radius:50%; border:2px solid rgba(228,140,104,0.45); box-shadow:0 0 60px rgba(216,123,85,0.25); }
-.fld-fan-l { position:absolute; left:-46px; top:-20px; width:150px; height:112px; border-radius:16px; background:#232020; border:1.5px solid rgba(255,255,255,0.18); color:#F6F4F2; padding:14px; font-size:16px; font-weight:800; box-shadow:0 16px 36px rgba(0,0,0,0.55); transform:rotate(-14deg); }
-.fld-fan-r { position:absolute; right:-48px; top:-14px; width:154px; height:112px; border-radius:16px; background:#0F3D2E; border:1.5px solid rgba(90,235,175,0.28); color:#A7F3D0; padding:14px; font-size:16px; font-weight:800; box-shadow:0 16px 36px rgba(0,0,0,0.55); transform:rotate(14deg); }
-.fld-spark { position:absolute; color:#FAD4C0; font-size:26px; font-weight:800; text-shadow:0 0 12px rgba(228,140,104,0.8); }
-.fld-back { position:absolute; left:36px; top:38px; width:388px; height:256px; border-radius:26px; background:#9B4E33; box-shadow:0 28px 60px rgba(0,0,0,0.55); }
-.fld-tab { position:absolute; left:36px; top:14px; width:152px; height:48px; border-radius:18px 18px 0 0; background:#9B4E33; }
-.fld-doc { position:absolute; left:68px; top:18px; width:324px; height:200px; border-radius:18px; background:#FAF7F2; color:#141413; padding:22px 24px; box-shadow:0 12px 28px rgba(0,0,0,0.35); display:flex; flex-direction:column; justify-content:space-between; }
-.fld-doc-tag { display:inline-block; align-self:flex-start; background:#FEE4DC; color:#B53318; font-size:16px; font-weight:800; padding:6px 12px; border-radius:8px; letter-spacing:1px; }
-.fld-doc-h { font-size:32px; font-weight:900; line-height:1.12; letter-spacing:-0.8px; }
-.fld-front { position:absolute; left:28px; top:92px; width:404px; height:228px; border-radius:26px; background:linear-gradient(155deg,#E48C68 0%,#C96D51 100%); box-shadow:inset 0 2px 0 rgba(255,255,255,0.32), 0 26px 56px rgba(0,0,0,0.58); display:flex; align-items:center; justify-content:center; transform:perspective(700px) rotateX(12deg); }
+/* Beat 2 (3.7-5.6s): Shatter Verdict Slab (Amber Cinema Studio) */
+#amberSlab { position:absolute; left:72px; right:72px; top:236px; border-radius:28px; background:rgba(28,17,14,0.86); border:1.5px solid rgba(245,158,11,0.42); padding:36px 40px; box-shadow:0 30px 70px rgba(0,0,0,0.68); opacity:0; }
+.as-top { display:flex; justify-content:space-between; align-items:center; margin-bottom:20px; font-size:18px; color:#FCD34D; letter-spacing:1px; }
+.as-q { font-size:58px; font-weight:800; line-height:1.05; letter-spacing:-1.5px; color:#FFF7ED; }
+.as-stamp { display:inline-block; margin-top:26px; padding:12px 26px; border-radius:12px; background:rgba(239,68,68,0.18); border:2px solid #F87171; color:#FCA5A5; font-size:26px; font-weight:800; transform:rotate(-2deg); }
 
-/* Beat 3 (5.6-8.15s): Dark macOS Glass Prompt Window (sits behind speaker's crown!) */
-#macWin { position:absolute; left:68px; right:68px; top:186px; height:760px; border-radius:28px; background:linear-gradient(180deg,#252323 0%,#1B1919 100%); border:1.5px solid var(--border); box-shadow:0 36px 80px rgba(0,0,0,0.72); opacity:0; overflow:hidden; }
-.mac-top { height:62px; padding:0 28px; display:flex; align-items:center; gap:12px; border-bottom:1px solid rgba(255,255,255,0.06); }
-.dot { width:16px; height:16px; border-radius:50%; }
-.mac-body { padding:46px 54px; display:flex; flex-direction:column; align-items:center; }
-.mac-hdr { display:flex; align-items:center; gap:18px; font-size:50px; font-weight:600; color:#F5F2EE; margin-bottom:46px; }
-.prompt-box { width:100%; height:290px; border-radius:24px; background:#2D2B2B; border:1.5px solid rgba(255,255,255,0.12); padding:58px 34px 28px; display:flex; flex-direction:column; justify-content:space-between; }
-.prompt-line { font-size:34px; color:#9A948E; display:flex; align-items:center; gap:4px; }
-.prompt-line.active { color:#F6F4F2; }
-.caret { display:inline-block; width:3px; height:36px; background:var(--coral-bright); margin-left:3px; }
-.prompt-foot { display:flex; justify-content:space-between; align-items:center; font-size:24px; color:#9A948E; }
-.send-btn { width:56px; height:56px; border-radius:14px; background:var(--coral); color:#FFF; display:flex; align-items:center; justify-content:center; font-size:28px; font-weight:800; }
+/* Beat 3 (5.6-8.15s): 365-Day Reality Progress Beam Slab (Zero macOS Clones) */
+#beamSlab { position:absolute; left:64px; right:64px; top:220px; border-radius:28px; background:rgba(24,18,16,0.84); border:1.5px solid rgba(251,146,60,0.38); padding:36px 42px; box-shadow:0 32px 74px rgba(0,0,0,0.72); opacity:0; }
+.bm-hdr { display:flex; justify-content:space-between; align-items:center; font-size:20px; color:#FDBA74; margin-bottom:28px; }
+.bm-dates { display:flex; justify-content:space-between; align-items:flex-end; margin-bottom:18px; }
+.bm-d { font-size:54px; font-weight:800; letter-spacing:-1.5px; color:#FFF7ED; }
+.bm-track { width:100%; height:22px; border-radius:999px; background:rgba(255,255,255,0.08); overflow:hidden; position:relative; }
+.bm-fill { height:100%; border-radius:999px; background:linear-gradient(90deg,#F97316,#FFBE0B); width:0%; box-shadow:0 0 24px rgba(245,158,11,0.65); }
+.bm-sub { margin-top:24px; display:flex; justify-content:space-between; font-size:22px; color:#D6D3D1; }
 
-/* Beat 5 (10.05-12.15s): 5-Step Storyboard Dark Window (behind crown) */
-#sbWin { position:absolute; left:52px; right:52px; top:198px; opacity:0; display:flex; flex-direction:column; align-items:center; }
-.sb-pill { padding:10px 26px; border-radius:999px; background:#232020; border:1px solid var(--border); font-size:22px; color:#D5CFC9; margin-bottom:24px; }
-.sb-card { width:100%; border-radius:26px; background:#1D1A1A; border:1.5px solid var(--border); padding:34px 28px 30px; box-shadow:0 30px 70px rgba(0,0,0,0.68); }
-.sb-hdr { display:flex; justify-content:space-between; align-items:center; margin-bottom:28px; font-size:18px; color:#968F88; }
-.sb-title { font-size:40px; color:#FAF7F2; font-weight:600; display:flex; align-items:center; gap:12px; }
-.sb-grid { display:grid; grid-template-columns:repeat(5,1fr); gap:12px; }
-.sb-col { display:flex; flex-direction:column; align-items:center; gap:12px; }
-.sb-num { width:44px; height:44px; border-radius:50%; background:#3A2822; color:var(--coral-bright); font-weight:800; font-size:21px; display:flex; align-items:center; justify-content:center; border:2px solid var(--coral); }
-.sb-col.done .sb-num { background:#6A3828; color:#FAF7F2; }
-.sb-col.lit .sb-num { background:var(--coral-bright); color:#141413; box-shadow:0 0 24px rgba(228,140,104,0.65); }
-.sb-box { width:100%; height:146px; border-radius:14px; background:#262323; border:1.5px solid rgba(255,255,255,0.10); color:#9E9790; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding:8px; }
-.sb-col.done .sb-box { border-color:rgba(228,140,104,0.55); color:#F6F4F2; background:#2B2321; }
-.sb-col.lit .sb-box { background:#FAF7F2; color:#141413; border-color:#FAF7F2; box-shadow:0 0 24px rgba(250,247,242,0.35); }
-.sb-lbl { font-size:16px; font-weight:700; color:#BDB7B0; }
+/* Beat 4 (8.15-10.05s): Asymmetric Daylight Cyclorama Editorial Slabs (Left Col, Speaker Stands on Right!) */
+#cycloLeft { position:absolute; left:54px; top:236px; width:472px; opacity:0; }
+.cy-kicker { display:inline-block; padding:8px 16px; border-radius:8px; background:#141413; color:#FFBE0B; font-size:17px; font-weight:700; letter-spacing:1.2px; margin-bottom:22px; }
+.cy-h1 { font-size:126px; font-weight:700; font-style:italic; line-height:0.90; color:#141413; letter-spacing:-3.5px; margin-bottom:32px; }
+.cy-card { padding:30px; border-radius:24px; background:#141413; color:#FAF7F2; box-shadow:12px 12px 0 #D0C7B8; }
+.cy-num { font-size:74px; font-weight:800; color:#FFBE0B; line-height:1; letter-spacing:-2px; }
+.cy-p { margin-top:12px; font-size:23px; color:#E7E2D8; line-height:1.38; }
+.cy-spec { position:absolute; right:54px; top:242px; text-align:right; color:#524E46; font-size:17px; font-weight:700; letter-spacing:1px; line-height:1.6; border-right:3px solid #141413; padding-right:16px; opacity:0; }
 
-/* Beat 6 (12.15-15.15s): Orbit Node Ring behind Topic Receipt Card */
-#orbitStage { position:absolute; left:0; right:0; top:160px; height:760px; opacity:0; }
-.orb-ring { position:absolute; left:50%; top:350px; width:520px; height:520px; margin:-260px 0 0 -260px; border-radius:50%; border:3px solid rgba(228,140,104,0.72); box-shadow:0 0 50px rgba(216,123,85,0.22), inset 0 0 40px rgba(216,123,85,0.12); }
-.orb-node { position:absolute; left:50%; top:146px; transform:translateX(-50%); padding:14px 28px; border-radius:18px; background:rgba(32,29,29,0.92); border:1.5px solid var(--border); display:flex; align-items:center; gap:14px; font-size:24px; font-weight:700; box-shadow:0 18px 36px rgba(0,0,0,0.45); z-index:4; }
-.orb-badge { position:absolute; left:686px; top:110px; width:108px; height:108px; border-radius:26px; background:linear-gradient(145deg,#E68E68,#C96D51); box-shadow:0 18px 40px rgba(216,123,85,0.45); display:flex; align-items:center; justify-content:center; z-index:5; }
+/* Beat 5 (10.05-15.15s): Cyber Grid Behind-Head Watermark + Frosted Tag */
+#cyberBack { position:absolute; inset:0; opacity:0; }
+.cyb-wm { position:absolute; left:0; right:0; top:148px; text-align:center; font-size:210px; font-weight:800; letter-spacing:-6px; line-height:0.86; color:rgba(56,189,248,0.16); pointer-events:none; }
+.cyb-tag { position:absolute; left:50%; top:98px; transform:translateX(-50%); padding:10px 26px; border-radius:999px; background:rgba(15,23,42,0.88); border:1.5px solid rgba(56,189,248,0.60); color:#7DD3FC; font-size:22px; font-weight:700; box-shadow:0 0 30px rgba(56,189,248,0.28); }
+.cyb-title { position:absolute; left:50%; top:766px; transform:translateX(-50%); font-size:32px; font-weight:800; color:#F8FAFC; background:rgba(7,11,24,0.82); padding:10px 24px; border-radius:14px; border:1px solid rgba(255,255,255,0.14); white-space:nowrap; }
 
-/* ====== FRONT LAYER (z > speaker cutout) ====== */
-#layerFront { position:absolute; inset:0; }
+/* Beat 6 (15.15-16.83s): Gold-Emerald Verdict Beacon */
+#verdictHalo { position:absolute; left:50%; top:180px; width:440px; height:440px; margin-left:-220px; border-radius:50%; border:2px dashed rgba(255,190,11,0.38); box-shadow:0 0 70px rgba(255,190,11,0.14); opacity:0; }
+#verdictBeacon { position:absolute; left:50%; top:336px; transform:translateX(-50%); padding:20px 36px 20px 44px; border-radius:999px; background:rgba(6,24,20,0.94); border:2px solid rgba(255,190,11,0.72); box-shadow:0 24px 64px rgba(255,190,11,0.32); display:flex; align-items:center; gap:26px; opacity:0; white-space:nowrap; }
+.vb-kw { font-size:48px; font-weight:800; color:#FAF7F2; letter-spacing:-0.5px; }
+.vb-go { padding:11px 26px; border-radius:999px; background:#FFBE0B; color:#141413; font-size:38px; font-weight:800; box-shadow:0 0 28px rgba(255,190,11,0.55); }
 
-/* Series Stamp top-left (always visible during beats 1-3 & 5) */
-#seriesStamp { position:absolute; left:68px; top:126px; display:flex; flex-direction:column; gap:14px; opacity:0; }
-.ss-top { display:flex; align-items:center; gap:12px; }
-.ss-text { font-size:44px; font-weight:800; line-height:0.95; letter-spacing:-1px; }
-.ss-pill { font-size:16px; font-weight:800; padding:5px 11px; border-radius:999px; background:var(--coral); color:#FFF; letter-spacing:1px; align-self:flex-start; }
-.ss-row { display:flex; align-items:center; gap:18px; }
-.ss-num { width:68px; height:68px; border-radius:50%; background:var(--coral); color:#FFF; font-size:38px; font-weight:800; display:flex; align-items:center; justify-content:center; box-shadow:0 10px 26px rgba(216,123,85,0.42); }
-.ss-sub1 { font-size:25px; font-weight:700; color:#F5F2EE; }
-.ss-sub2 { font-size:21px; color:#A8A19B; }
-
-/* Beat 1 Quote Pill */
-#quotePill { position:absolute; left:680px; top:208px; padding:16px 26px; border-radius:18px; background:rgba(30,28,28,0.92); border:1.5px solid rgba(255,255,255,0.14); box-shadow:0 20px 44px rgba(0,0,0,0.55); transform:rotate(6deg); text-align:center; opacity:0; }
-.qp-sub { font-size:19px; color:#BDB7B0; }
-.qp-val { font-size:34px; font-weight:800; color:#FFFFFF; margin-top:2px; }
-
-/* Beat 3 Dragged File Tile + Cursor */
-#dragTile { position:absolute; left:0; top:0; width:168px; height:168px; border-radius:20px; background:#1B1919; border:2px solid rgba(255,255,255,0.18); box-shadow:0 24px 48px rgba(0,0,0,0.65); padding:18px; display:flex; flex-direction:column; justify-content:space-between; opacity:0; }
-#cursorArrow { position:absolute; left:0; top:0; width:44px; height:44px; opacity:0; filter:drop-shadow(0 6px 12px rgba(0,0,0,0.65)); }
-
-/* Beat 4 (8.15-10.05s): Full-frame Crisp Light Editorial Motion Break */
-#lightBreak { position:absolute; inset:0; background:var(--paper); color:var(--ink); opacity:0; overflow:hidden; }
-.lb-wm { position:absolute; left:-40px; bottom:210px; font-size:260px; font-style:italic; font-weight:700; color:rgba(20,20,19,0.06); line-height:0.86; pointer-events:none; }
-.lb-tag { position:absolute; left:72px; top:190px; padding:10px 22px; border-radius:999px; background:#141413; color:#FAF7F2; font-size:20px; font-weight:700; letter-spacing:1.2px; }
-.lb-h1 { position:absolute; left:72px; top:280px; font-size:126px; font-weight:700; font-style:italic; line-height:0.95; color:#5B21B6; letter-spacing:-3px; }
-.lb-cal { position:absolute; right:72px; top:720px; width:470px; padding:32px; border-radius:28px; background:#FFFFFF; border:2px solid #E5E0D8; box-shadow:0 28px 64px rgba(0,0,0,0.10); }
-.lb-pill-row { display:flex; align-items:center; justify-content:space-between; margin-bottom:20px; }
-.lb-mo { padding:8px 18px; border-radius:10px; background:#EDE9FE; color:#5B21B6; font-size:24px; font-weight:800; }
-.lb-mo.dec { background:#141413; color:#FAF7F2; }
-.lb-stat { font-size:30px; font-weight:800; color:#141413; }
-
-/* Beat 7 (15.15-16.83s): Signature Glowing PYNK-style Coral CTA Pill */
-#ctaPill { position:absolute; left:50%; top:310px; transform:translateX(-50%); height:128px; padding:0 24px 0 36px; border-radius:999px; background:rgba(28,23,25,0.92); border:2px solid rgba(242,121,166,0.45); box-shadow:0 20px 60px rgba(242,121,166,0.28), 0 0 0 1px rgba(255,255,255,0.06); display:flex; align-items:center; gap:26px; opacity:0; }
-.cta-kw { font-size:52px; font-weight:800; color:var(--pink); letter-spacing:1.2px; }
-.cta-go { width:84px; height:84px; border-radius:50%; background:var(--pink); color:#FFF; font-size:44px; font-weight:800; display:flex; align-items:center; justify-content:center; box-shadow:0 0 30px rgba(242,121,166,0.55); }
-
-/* Clean Frosted Charcoal Caption Pill (y=1608 safe chest zone!) */
+/* Adaptive Frosted Chest Caption Pill (y=1604 safe chest zone!) */
 #capWrap { position:absolute; left:64px; right:64px; top:1604px; display:flex; justify-content:center; }
-#capPill { padding:14px 28px; border-radius:14px; background:rgba(116,112,112,0.70); backdrop-filter:blur(10px); border:1px solid rgba(255,255,255,0.14); box-shadow:0 10px 28px rgba(0,0,0,0.38); font-size:38px; font-weight:500; color:#F8F6F4; text-align:center; opacity:0; }
-#capPill.dark { background:rgba(20,20,19,0.88); color:#FFFFFF; }
-.cw { display:inline-block; margin:0 5px; transition:none; }
-.cw.on { color:#FFE0D0; font-weight:700; }
-#capPill.dark .cw.on { color:#FFBE0B; }
+#capPill { padding:14px 28px; border-radius:16px; background:rgba(20,24,32,0.74); backdrop-filter:blur(12px); border:1px solid rgba(255,255,255,0.16); box-shadow:0 12px 30px rgba(0,0,0,0.42); font-size:38px; font-weight:500; color:#F8FAFC; text-align:center; opacity:0; }
+#capPill.day { background:rgba(20,20,19,0.92); color:#FAF7F2; border-color:rgba(20,20,19,0.95); }
+.cw { display:inline-block; margin:0 5px; }
+.cw.on { color:#7DD3FC; font-weight:700; }
+#capPill.amber .cw.on { color:#FBBF24; }
+#capPill.day .cw.on { color:#FFBE0B; }
+#capPill.gold .cw.on { color:#FFBE0B; }
 </style></head><body>
 <div id="layerBack">
-  <div id="stackCardsBack"><div class="stack-glow"></div></div>
-
-  <div id="folderWrap">
-    <div class="fld-ring" id="fldRing"></div>
-    <div class="fld-fan-l mono" id="fldFanL">2026<br><span style="color:#E48C68">RECEIPTS</span></div>
-    <div class="fld-fan-r mono" id="fldFanR">GPT-6<br>&amp; MORE</div>
-    <div class="fld-spark" style="left:-14px;top:170px">✦</div>
-    <div class="fld-spark" style="right:-10px;top:160px">✦</div>
-    <div class="fld-spark" style="left:210px;top:-42px">✦</div>
-    <div class="fld-tab"></div>
-    <div class="fld-back"></div>
-    <div class="fld-doc" id="fldDoc">
-      <div class="fld-doc-tag mono">PREDICTION ARCHIVE · JAN</div>
-      <div class="fld-doc-h">“’26 mein duniya<br>khatam hai?”</div>
-    </div>
-    <div class="fld-front">
-      <svg width="118" height="118" viewBox="0 0 100 100">
-        <g stroke="#FAF7F2" stroke-width="8" stroke-linecap="round">
-          <line x1="50" y1="12" x2="50" y2="88"/><line x1="12" y1="50" x2="88" y2="50"/>
-          <line x1="23" y1="23" x2="77" y2="77"/><line x1="77" y1="23" x2="23" y2="77"/>
-          <line x1="35" y1="15" x2="65" y2="85"/><line x1="15" y1="65" x2="85" y2="35"/>
-        </g>
-      </svg>
-    </div>
+  <div id="amberSlab">
+    <div class="as-top mono"><span>ARCHIVE · JAN 2026</span><span>VIRAL CLAIM #01</span></div>
+    <div class="as-q serif">“’26 mein toh<br>duniya khatam hai.”</div>
+    <div class="as-stamp mono">VERDICT: ZERO SLOWDOWN ✓</div>
   </div>
 
-  <div id="macWin">
-    <div class="mac-top">
-      <div class="dot" style="background:#FF5F56"></div>
-      <div class="dot" style="background:#FFBD2E"></div>
-      <div class="dot" style="background:#27C93F"></div>
-    </div>
-    <div class="mac-body">
-      <div class="mac-hdr serif">
-        <svg width="46" height="46" viewBox="0 0 100 100"><g stroke="#D87B55" stroke-width="9" stroke-linecap="round">
-          <line x1="50" y1="10" x2="50" y2="90"/><line x1="10" y1="50" x2="90" y2="50"/>
-          <line x1="22" y1="22" x2="78" y2="78"/><line x1="78" y1="22" x2="22" y2="78"/></g></svg>
-        <span>Up late, Creator?</span>
-      </div>
-      <div class="prompt-box">
-        <div id="promptLine" class="prompt-line mono">How can I help you today?</div>
-        <div class="prompt-foot mono">
-          <span>+ &nbsp; DEC_30_RECEIPTS.md</span>
-          <div style="display:flex;align-items:center;gap:18px;"><span>Year Rewind</span><div class="send-btn">↑</div></div>
-        </div>
-      </div>
-    </div>
+  <div id="beamSlab">
+    <div class="bm-hdr mono"><span>YEAR PROGRESSION</span><span>DAY <span id="dayCounter">001</span> / 365</span></div>
+    <div class="bm-dates"><span class="bm-d">JAN 01</span><span style="font-size:34px;color:#F59E0B">→</span><span class="bm-d" style="color:#FFBE0B">DEC 30</span></div>
+    <div class="bm-track"><div class="bm-fill" id="bmFill"></div></div>
+    <div class="bm-sub mono"><span>Predictions faded</span><span style="color:#FCD34D">Builders stayed online</span></div>
   </div>
 
-  <div id="sbWin">
-    <div class="sb-pill mono">receipts.log &nbsp;•&nbsp; 5 chapters shipped</div>
-    <div class="sb-card">
-      <div class="sb-hdr mono"><span>SPOT 16.8s</span><div class="sb-title serif"><span style="color:#E48C68">✺</span> 2026 Rewind</div><span>NO SLOWDOWN</span></div>
-      <div class="sb-grid">
-        <div class="sb-col" id="sb1"><div class="sb-num">1</div><div class="sb-box mono">JAN<br>MEME</div><div class="sb-lbl mono">“Khatam”</div></div>
-        <div class="sb-col" id="sb2"><div class="sb-num">2</div><div class="sb-box mono">GPT-6<br>AI</div><div class="sb-lbl mono">Tech</div></div>
-        <div class="sb-col" id="sb3"><div class="sb-num">3</div><div class="sb-box mono">INDIA<br>2026</div><div class="sb-lbl mono">News</div></div>
-        <div class="sb-col" id="sb4"><div class="sb-num">4</div><div class="sb-box mono">T20 WC<br>TROPHY</div><div class="sb-lbl mono">Cricket</div></div>
-        <div class="sb-col" id="sb5"><div class="sb-num">5</div><div class="sb-box mono">DEC 30<br>STILL ON</div><div class="sb-lbl mono">Memes</div></div>
-      </div>
-    </div>
-  </div>
-
-  <div id="orbitStage">
-    <div class="orb-ring" id="orbRing"></div>
-    <div class="orb-node mono" id="orbNode">&gt; 📁 <span id="orbLabel">Tech_2026.md</span></div>
-    <div class="orb-badge">
-      <svg width="56" height="56" viewBox="0 0 100 100"><g stroke="#FAF7F2" stroke-width="9" stroke-linecap="round">
-        <line x1="50" y1="12" x2="50" y2="88"/><line x1="12" y1="50" x2="88" y2="50"/>
-        <line x1="22" y1="22" x2="78" y2="78"/><line x1="78" y1="22" x2="22" y2="78"/></g></svg>
-    </div>
+  <div id="cyberBack">
+    <div class="cyb-wm" id="cybWm">TECH</div>
+    <div class="cyb-tag mono" id="cybTag">RECEIPT 01/04 · TECH</div>
+    <div class="cyb-title" id="cybTitle">Mashable · iPhone Duo → GPT-6</div>
   </div>
 </div>
 
 <div id="layerFront">
-  <div id="seriesStamp">
-    <div class="ss-top">
-      <div class="ss-text"><span style="color:#E48C68">✺</span> 2026<br>REWIND</div>
-      <div class="ss-pill mono">EP. 04</div>
-    </div>
-    <div class="ss-row">
-      <div class="ss-num">1</div>
-      <div><div class="ss-sub1 mono">year in receipts</div><div class="ss-sub2 mono">jan 01 → dec 30</div></div>
-    </div>
+  <div id="b1Tag"><div class="ch-pill mono">● STUDIO · 2026 REWIND</div></div>
+  <div id="verdictTag">
+    <div class="mono" style="font-size:17px;color:#94A3B8">JAN REEL</div>
+    <div style="font-size:30px;font-weight:800;color:#7DD3FC">100% WRONG</div>
   </div>
 
-  <div id="quotePill">
-    <div class="qp-sub mono">jan prediction</div>
-    <div class="qp-val">100% WRONG</div>
-  </div>
-
-  <div id="dragTile">
-    <div style="font-size:21px;font-weight:700;color:#F6F4F2">DEC_30.md</div>
-    <div class="mono" style="font-size:17px;color:#A8A19B">365 days</div>
-    <div class="mono" style="font-size:15px;color:#E48C68;font-weight:700">MD</div>
-  </div>
-
-  <svg id="cursorArrow" viewBox="0 0 36 36">
-    <path d="M5 3 L30 16 L18 19 L14 31 Z" fill="#FFFFFF" stroke="#141413" stroke-width="2.6" stroke-linejoin="round"/>
-  </svg>
-
-  <div id="lightBreak">
-    <div class="lb-wm serif">Look<br>Back</div>
-    <div class="lb-tag mono">YEAR END CHECK · 365 DAYS</div>
-    <div class="lb-h1 serif">Look<br>Back.</div>
-    <div style="position:absolute;left:72px;top:630px;width:420px;padding:28px;border-radius:26px;background:#141413;color:#FAF7F2;box-shadow:0 24px 54px rgba(0,0,0,0.16);">
-      <div class="mono" style="font-size:18px;color:#E48C68;letter-spacing:1.2px;">REALITY SCORE</div>
-      <div style="font-size:66px;font-weight:800;margin:8px 0 4px;letter-spacing:-2px;">100%</div>
-      <div class="mono" style="font-size:19px;color:#D6D0C8;">Still shipping daily.</div>
-    </div>
-    <div class="lb-cal" id="lbCal">
-      <div class="lb-pill-row mono"><span class="lb-mo">JAN 01</span><span style="font-size:28px">→</span><span class="lb-mo dec">DEC 30</span></div>
-      <div class="lb-stat">Everything kept shipping.</div>
-      <div class="mono" style="margin-top:10px;font-size:19px;color:#5B21B6;font-weight:700">Tech • News • Cricket • Memes</div>
+  <div id="cycloLeft">
+    <div class="cy-kicker mono">PERSPECTIVE SHIFT</div>
+    <div class="cy-h1 serif">Look<br>Back.</div>
+    <div class="cy-card">
+      <div class="cy-num mono">365d</div>
+      <div class="cy-p">Sab wahin the — par poora saal non-stop ship hota raha.</div>
     </div>
   </div>
+  <div id="cySpec" class="cy-spec mono">STUDIO COVE · BRIGHT RESET<br>JAN 01 — DEC 30, 2026</div>
 
-  <div id="ctaPill">
-    <span style="font-size:44px">💬</span>
-    <span class="cta-kw">2027</span>
-    <div class="cta-go">→</div>
+  <div id="verdictHalo"></div>
+  <div id="verdictBeacon">
+    <span class="vb-kw">NOTHING STOPS</span>
+    <span class="vb-go mono">2027 →</span>
   </div>
 
   <div id="capWrap"><div id="capPill" class="mono"></div></div>
@@ -647,7 +629,6 @@ const CHUNKS = __CHUNKS__;
 const backOut = t => { const c1=1.70158, c3=c1+1; t=Math.max(0,Math.min(1,t)); return 1 + c3*Math.pow(t-1,3) + c1*Math.pow(t-1,2); };
 const expoOut = t => { t=Math.max(0,Math.min(1,t)); return t===1 ? 1 : 1 - Math.pow(2, -10*t); };
 const cubicOut = t => { t=Math.max(0,Math.min(1,t)); return 1 - Math.pow(1-t, 3); };
-const circOut = t => { t=Math.max(0,Math.min(1,t)); return Math.sqrt(1 - Math.pow(t-1, 2)); };
 
 window.__setPass = (mode) => {
   document.getElementById('layerBack').style.display = (mode === 'back') ? 'block' : 'none';
@@ -655,153 +636,92 @@ window.__setPass = (mode) => {
 };
 
 window.__setTime = (t) => {
-  // Series stamp: opens cleanly during Beat 2 (3.70..5.60s) above the centered folder (zero card overlap)
-  const ss = document.getElementById('seriesStamp');
-  if (t >= 3.70 && t < 5.60) {
-    const p = expoOut((t - 3.70) / 0.32);
-    ss.style.opacity = Math.min(1, p);
-    ss.style.transform = `translateX(${(1-p)*-38}px)`;
-  } else {
-    ss.style.opacity = 0;
-  }
-
-  // Beat 1 (0..3.70s): stacked card glow + tilted quote badge
-  const sb = document.getElementById('stackCardsBack');
-  const qp = document.getElementById('quotePill');
+  // Beat 1 chips (0..3.70s)
+  const b1 = document.getElementById('b1Tag');
+  const vt = document.getElementById('verdictTag');
   if (t < 3.70) {
-    sb.style.opacity = 1;
-    const p = backOut((t - 0.42) / 0.42);
-    qp.style.opacity = t > 0.42 ? Math.min(1, p) : 0;
-    qp.style.transform = `rotate(6deg) scale(${0.7 + 0.3*p})`;
+    const p = expoOut((t - 0.06) / 0.30);
+    b1.style.opacity = Math.min(1, p);
+    b1.style.transform = `translateX(${(1-p)*-36}px)`;
+    const q = backOut((t - 0.42) / 0.44);
+    vt.style.opacity = t > 0.42 ? Math.min(1, q) : 0;
+    vt.style.transform = `rotate(6deg) scale(${0.7 + 0.3*q})`;
   } else {
-    sb.style.opacity = 0;
-    qp.style.opacity = 0;
+    b1.style.opacity = 0; vt.style.opacity = 0;
   }
 
-  // Beat 2 (3.70..5.60s): 3D terracotta folder bloom
-  const fw = document.getElementById('folderWrap');
-  const fd = document.getElementById('fldDoc');
-  const fr = document.getElementById('fldRing');
-  const fl = document.getElementById('fldFanL');
-  const frt = document.getElementById('fldFanR');
+  // Beat 2 amber shatter slab (3.70..5.60s)
+  const as = document.getElementById('amberSlab');
   if (t >= 3.70 && t < 5.60) {
-    const p = circOut((t - 3.70) / 0.42);
-    fw.style.opacity = Math.min(1, p * 1.4);
-    fw.style.transform = `translate(-50%, ${(1-p)*48}px) scale(${0.84 + 0.16*p})`;
-    const pDoc = backOut((t - 3.88) / 0.42);
-    fd.style.transform = `translateY(${-28 * pDoc}px) rotate(${-3 * pDoc}deg)`;
-    fr.style.transform = `scale(${0.85 + 0.25 * pDoc})`;
-    fl.style.transform = `translate(${-26*pDoc}px, ${-18*pDoc}px) rotate(${-14*pDoc}deg)`;
-    frt.style.transform = `translate(${26*pDoc}px, ${-18*pDoc}px) rotate(${14*pDoc}deg)`;
-  } else {
-    fw.style.opacity = 0;
-  }
+    const p = backOut((t - 3.70) / 0.44);
+    as.style.opacity = Math.min(1, p * 1.4);
+    as.style.transform = `translateY(${(1-p)*46}px) scale(${0.92 + 0.08*p})`;
+  } else { as.style.opacity = 0; }
 
-  // Beat 3 (5.60..8.15s): macOS glass prompt window + dragged file + cursor arrow
-  const mw = document.getElementById('macWin');
-  const dt = document.getElementById('dragTile');
-  const cu = document.getElementById('cursorArrow');
-  const pl = document.getElementById('promptLine');
+  // Beat 3 365-day beam slab (5.60..8.15s)
+  const bs = document.getElementById('beamSlab');
+  const bf = document.getElementById('bmFill');
+  const dc = document.getElementById('dayCounter');
   if (t >= 5.60 && t < 8.15) {
-    const p = cubicOut((t - 5.60) / 0.55);
-    mw.style.opacity = Math.min(1, p * 1.3);
-    mw.style.transform = `translateY(${(1-p)*36}px) scale(${0.95 + 0.05*p})`;
-    const dragP = cubicOut((t - 5.65) / 1.15);
-    if (t < 7.00) {
-      const vis = Math.min(1, Math.max(0, (t - 5.62) * 5));
-      dt.style.opacity = vis;
-      const x = 670 - 210 * dragP;
-      const y = 760 - 260 * dragP;
-      dt.style.transform = `translate(${x}px, ${y}px) rotate(${(1-dragP)*8}deg) scale(${1 - 0.12*dragP})`;
-      cu.style.opacity = vis;
-      cu.style.transform = `translate(${x + 112}px, ${y + 115}px)`;
-    } else {
-      dt.style.opacity = 0;
-      cu.style.opacity = 1;
-      cu.style.transform = `translate(590px, 518px)`;
-    }
-    if (t > 6.90) {
-      const txt = "still shipping.";
-      const chars = Math.min(txt.length, Math.floor((t - 6.90) * 18));
-      pl.className = "prompt-line active mono";
-      pl.innerHTML = txt.slice(0, chars) + '<span class="caret"></span>';
-    } else {
-      pl.className = "prompt-line mono";
-      pl.innerHTML = "How can I help you today?";
-    }
-  } else {
-    mw.style.opacity = 0;
-    dt.style.opacity = 0;
-    cu.style.opacity = 0;
-  }
+    const p = cubicOut((t - 5.60) / 0.45);
+    bs.style.opacity = Math.min(1, p * 1.4);
+    bs.style.transform = `translateY(${(1-p)*38}px)`;
+    const prog = cubicOut((t - 5.75) / 1.45);
+    bf.style.width = `${Math.round(prog * 99)}%`;
+    dc.textContent = String(1 + Math.round(prog * 363)).padStart(3, '0');
+  } else { bs.style.opacity = 0; }
 
-  // Beat 4 (8.15..10.05s): Full-frame Light Editorial Paper Break
-  const lb = document.getElementById('lightBreak');
-  const lc = document.getElementById('lbCal');
+  // Beat 4 Asymmetric Daylight Cyclorama left slab (8.15..10.05s)
+  const cl = document.getElementById('cycloLeft');
+  const cs = document.getElementById('cySpec');
   if (t >= 8.15 && t < 10.05) {
-    lb.style.opacity = 1;
-    const p = backOut((t - 8.18) / 0.42);
-    lc.style.transform = `translateY(${(1-p)*44}px) scale(${0.88 + 0.12*p})`;
-    cu.style.opacity = 1;
-    const cp = cubicOut((t - 8.35) / 0.70);
-    cu.style.transform = `translate(${340 + 460*cp}px, ${940 - 150*cp}px)`;
-  } else {
-    lb.style.opacity = 0;
-  }
+    const p = backOut((t - 8.18) / 0.44);
+    cl.style.opacity = Math.min(1, p * 1.4);
+    cl.style.transform = `translateX(${(1-p)*-48}px)`;
+    cs.style.opacity = Math.min(1, p * 1.4);
+  } else { cl.style.opacity = 0; cs.style.opacity = 0; }
 
-  // Beat 5 (10.05..12.15s): 5-step Storyboard
-  const sbw = document.getElementById('sbWin');
-  if (t >= 10.05 && t < 12.15) {
-    const p = cubicOut((t - 10.05) / 0.35);
-    sbw.style.opacity = Math.min(1, p * 1.4);
-    sbw.style.transform = `translateY(${(1-p)*28}px)`;
-    const step = Math.min(5, 1 + Math.floor((t - 10.05) / 0.40));
-    for (let i=1; i<=5; i++) {
-      document.getElementById('sb'+i).className = (i === step) ? 'sb-col lit' : (i < step ? 'sb-col done' : 'sb-col');
-    }
-  } else {
-    sbw.style.opacity = 0;
-  }
+  // Beat 5 Cyber stage behind-head watermark & receipt tag (10.05..15.15s)
+  const cb = document.getElementById('cyberBack');
+  const wm = document.getElementById('cybWm');
+  const tg = document.getElementById('cybTag');
+  const tt = document.getElementById('cybTitle');
+  if (t >= 10.05 && t < 15.15) {
+    cb.style.opacity = 1;
+    let w = '2026', tag = 'YEAR IN REVIEW · 2026', title = 'Everything Moving Non-Stop';
+    if (t >= 12.15 && t < 13.06) { w='TECH'; tag='RECEIPT 01/04 · TECH'; title='Mashable · iPhone Duo → GPT-6'; }
+    else if (t >= 13.06 && t < 13.64) { w='NEWS'; tag='RECEIPT 02/04 · INDIA'; title='2026 in India · Milestones'; }
+    else if (t >= 13.64 && t < 14.24) { w='CRICKET'; tag='RECEIPT 03/04 · SPORTS'; title='T20 World Cup Champions'; }
+    else if (t >= 14.24) { w='MEMES'; tag='RECEIPT 04/04 · CULTURE'; title='Google India Top Memes “67”'; }
+    wm.textContent = w; tg.textContent = tag; tt.textContent = title;
+  } else { cb.style.opacity = 0; }
 
-  // Beat 6 (12.15..15.15s): Concentric Orbit Ring + Swapping B-Roll File Label
-  const os = document.getElementById('orbitStage');
-  const ol = document.getElementById('orbLabel');
-  const oring = document.getElementById('orbRing');
-  if (t >= 12.15 && t < 15.15) {
-    const p = backOut((t - 12.15) / 0.45);
-    os.style.opacity = Math.min(1, p * 1.4);
-    oring.style.transform = `scale(${0.78 + 0.22*p}) rotate(${(t - 12.15)*14}deg)`;
-    if (t < 13.06) ol.textContent = "GPT-6_Tech.md";
-    else if (t < 13.64) ol.textContent = "India_News.md";
-    else if (t < 14.24) ol.textContent = "T20_WorldCup.md";
-    else ol.textContent = "Top_Memes_26.md";
-  } else {
-    os.style.opacity = 0;
-  }
-
-  // Beat 7 (15.15..16.83s): Signature Glowing Pink CTA Pill
-  const cta = document.getElementById('ctaPill');
+  // Beat 6 Emerald-Gold Verdict Beacon (15.15..16.83s)
+  const vb = document.getElementById('verdictBeacon');
+  const vh = document.getElementById('verdictHalo');
   if (t >= 15.15) {
     const p = backOut((t - 15.15) / 0.42);
-    cta.style.opacity = Math.min(1, p * 1.4);
-    cta.style.transform = `translateX(-50%) scale(${0.55 + 0.45*p})`;
-  } else {
-    cta.style.opacity = 0;
-  }
+    vb.style.opacity = Math.min(1, p * 1.4);
+    vb.style.transform = `translateX(-50%) scale(${0.62 + 0.38*p})`;
+    vh.style.opacity = Math.min(1, p);
+    vh.style.transform = `scale(${0.75 + 0.25*p}) rotate(${(t - 15.15)*22}deg)`;
+  } else { vb.style.opacity = 0; vh.style.opacity = 0; }
 
-  // Frosted Monochrome Lower-Chest Caption Pill
-  const cpill = document.getElementById('capPill');
-  cpill.className = (t >= 8.15 && t < 10.05) ? "mono dark" : "mono";
+  // Adaptive Frosted Chest Captions
+  const cp = document.getElementById('capPill');
+  let modeCls = '';
+  if (t >= 3.70 && t < 8.15) modeCls = 'amber';
+  else if (t >= 8.15 && t < 10.05) modeCls = 'day';
+  else if (t >= 15.15) modeCls = 'gold';
+  cp.className = `mono ${modeCls}`;
   const cur = CHUNKS.find(c => t >= c.s && t <= c.e);
   if (cur) {
-    cpill.style.opacity = 1;
-    cpill.innerHTML = cur.words.map(w => {
+    cp.style.opacity = 1;
+    cp.innerHTML = cur.words.map(w => {
       const on = t >= w.s && t <= w.e + 0.08;
       return `<span class="cw ${on ? 'on' : ''}">${w.w}</span>`;
     }).join('');
-  } else {
-    cpill.style.opacity = 0;
-  }
+  } else { cp.style.opacity = 0; }
 };
 window.__setTime(0); window.__READY = true;
 </script></body></html>"""
@@ -824,15 +744,14 @@ def make_audio(out_wav: Path) -> None:
     na = len(user_aud)
     sfx = np.zeros(na, dtype=np.float32)
     for ct in CUT_TIMES:
-        add_sfx_at(sfx, sfx_whoosh(0.16, 1750), max(0.0, ct - 0.12), 0.18)
-    # Motion-matched sonic accents
-    add_sfx_at(sfx, sfx_pop(360, 860, 0.06), 0.45, 0.18)    # quote pill
-    add_sfx_at(sfx, sfx_pop(420, 920, 0.07), 3.74, 0.20)    # 3D folder fan
-    add_sfx_at(sfx, sfx_pop(340, 800, 0.06), 6.95, 0.18)    # file drop & type
-    add_sfx_at(sfx, sfx_boom(0.22, 110, 48), 8.15, 0.22)    # light paper break
+        add_sfx_at(sfx, sfx_whoosh(0.16, 1780), max(0.0, ct - 0.12), 0.18)
+    add_sfx_at(sfx, sfx_pop(360, 860, 0.06), 0.42, 0.18)
+    add_sfx_at(sfx, sfx_boom(0.22, 118, 48), 3.72, 0.22)     # Amber claim check
+    add_sfx_at(sfx, sfx_pop(340, 820, 0.06), 5.65, 0.18)     # Progress bar kick
+    add_sfx_at(sfx, sfx_boom(0.24, 130, 52), 8.15, 0.24)     # Daylight cyclorama flash
     for dt in (12.15, 13.06, 13.64, 14.24):
-        add_sfx_at(sfx, sfx_pop(390, 900, 0.05), dt, 0.16)  # orbiting b-roll receipts
-    add_sfx_at(sfx, sfx_chime(880, 0.55), 15.18, 0.22)      # glowing CTA chime
+        add_sfx_at(sfx, sfx_pop(400, 920, 0.05), dt, 0.16)   # Rapid receipt swaps
+    add_sfx_at(sfx, sfx_chime(880, 0.58), 15.18, 0.22)       # Gold finale beacon
     mixed = np.tanh((user_aud + sfx) * 1.04)
     peak = max(float(np.max(np.abs(mixed))), 1e-6)
     save_stereo_wav(out_wav, mixed * (0.89 / peak), mixed * (0.89 / peak))
@@ -842,7 +761,7 @@ def make_contact_sheet(mp4: Path, out_jpg: Path, times: list[float], labels: lis
     cap = cv2.VideoCapture(str(mp4))
     fps = cap.get(cv2.CAP_PROP_FPS) or 30.0
     tw, th = 360, 640
-    sheet = np.full((2 * th + 48, 4 * tw + 80, 3), (14, 10, 11), np.uint8)
+    sheet = np.full((2 * th + 48, 4 * tw + 80, 3), (11, 14, 20), np.uint8)
     for i, ts in enumerate(times[:8]):
         cap.set(cv2.CAP_PROP_POS_FRAMES, int(round(ts * fps)))
         ok, fr = cap.read()
@@ -850,8 +769,8 @@ def make_contact_sheet(mp4: Path, out_jpg: Path, times: list[float], labels: lis
             continue
         cell = cv2.resize(fr, (tw, th), interpolation=cv2.INTER_AREA)
         lbl = f"{ts:.1f}s · {labels[i]}"
-        cv2.rectangle(cell, (8, th - 46), (min(tw - 8, 16 + len(lbl) * 11), th - 10), (14, 10, 11), -1)
-        cv2.putText(cell, lbl, (14, th - 21), cv2.FONT_HERSHEY_SIMPLEX, 0.54, (228, 140, 104), 2, cv2.LINE_AA)
+        cv2.rectangle(cell, (8, th - 46), (min(tw - 8, 16 + len(lbl) * 11), th - 10), (11, 14, 20), -1)
+        cv2.putText(cell, lbl, (14, th - 21), cv2.FONT_HERSHEY_SIMPLEX, 0.54, (56, 189, 248), 2, cv2.LINE_AA)
         r, c = divmod(i, 4)
         y0 = 16 + r * (th + 16)
         x0 = 16 + c * (tw + 16)
@@ -869,7 +788,7 @@ def main() -> None:
 
     masks = load_or_compute_masks(CLEAN_MP4, MASKS_NPY)
     tracker = FaceTracker(FACE_JSON)
-    studio_bg, particles = build_studio_backdrop()
+    worlds, particles = build_living_worlds()
     html = build_html(build_chunks())
     (OV_DIR / "ov.html").write_text(html, encoding="utf-8")
     wav = OV_DIR / "audio.wav"
@@ -902,6 +821,11 @@ def main() -> None:
         str(OUT_MP4),
     ], stdin=subprocess.PIPE)
 
+    def _back_out(u: float) -> float:
+        u = min(1.0, max(0.0, u))
+        c1 = 1.70158
+        return 1.0 + (c1 + 1.0) * ((u - 1.0) ** 3) + c1 * ((u - 1.0) ** 2)
+
     n = 0
     try:
         with sync_playwright() as p:
@@ -911,7 +835,6 @@ def main() -> None:
             pg.wait_for_function("() => window.__READY === true")
             pg.evaluate("() => document.fonts ? document.fonts.ready : Promise.resolve()")
 
-            ov_back_b1 = None
             ufi = 0
             while True:
                 ok, ufr = cap_user.read()
@@ -919,71 +842,72 @@ def main() -> None:
                     break
                 t = ufi / FPS
                 ex, ey = tracker.at(t)
-                canvas = draw_bokeh(studio_bg, particles, t)
+                canvas, cfg = sample_world(worlds, particles, t)
 
-                # Beat-based zoom rhythm (punch zooms across cuts while maintaining center cutout)
-                if t < 3.70:
-                    zoom = 1.00
-                elif t < 5.60:
-                    zoom = 1.06
-                elif t < 8.15:
-                    zoom = 1.00
-                elif t < 12.15:
-                    zoom = 1.05
-                elif t < 15.15:
+                # Asymmetric off-center composition in Beat 4 Daylight Cyclorama (8.15..10.05s)
+                if 8.15 <= t < 10.05:
+                    offset_x = int(round(160 * _smoothstep(8.15, 8.42, t)))
+                    zoom = 1.04
+                elif 10.05 <= t < 10.28:
+                    offset_x = int(round(160 * (1.0 - _smoothstep(10.05, 10.28, t))))
                     zoom = 1.08
                 else:
-                    zoom = 1.00
-
-                # Render Z=2 Background Motion Stage via Playwright (unless light full-frame break)
-                is_light_break = (8.15 <= t < 10.05)
-                if not is_light_break:
+                    offset_x = 0
                     if t < 3.70:
-                        if ov_back_b1 is None:
-                            pg.evaluate("(t) => { window.__setTime(t); window.__setPass('back'); }", t)
-                            png_back = pg.screenshot(type="png", omit_background=True, animations="disabled")
-                            ov_back_b1 = cv2.imdecode(np.frombuffer(png_back, dtype=np.uint8), cv2.IMREAD_UNCHANGED)
-                        canvas = blend_bgra(canvas, ov_back_b1)
+                        zoom = 1.00
+                    elif t < 5.60:
+                        zoom = 1.06
+                    elif t < 8.15:
+                        zoom = 1.00
                     elif t < 15.15:
-                        pg.evaluate("(t) => { window.__setTime(t); window.__setPass('back'); }", t)
-                        png_back = pg.screenshot(type="png", omit_background=True, animations="disabled")
-                        ov_back = cv2.imdecode(np.frombuffer(png_back, dtype=np.uint8), cv2.IMREAD_UNCHANGED)
-                        canvas = blend_bgra(canvas, ov_back)
+                        zoom = 1.08
+                    else:
+                        zoom = 1.00
 
-                    # Composite dynamic B-roll cards cleanly inside Z=2 stage!
-                    def _back_out(u: float) -> float:
-                        u = min(1.0, max(0.0, u))
-                        c1 = 1.70158
-                        return 1.0 + (c1 + 1.0) * ((u - 1.0) ** 3) + c1 * ((u - 1.0) ** 2)
+                # Z=2 Behind-Head UI Slabs & Live Proof B-Roll
+                if 3.70 <= t < 15.15 and not (8.15 <= t < 10.05):
+                    pg.evaluate("(t) => { window.__setTime(t); window.__setPass('back'); }", t)
+                    png_back = pg.screenshot(type="png", omit_background=True, animations="disabled")
+                    ov_back = cv2.imdecode(np.frombuffer(png_back, dtype=np.uint8), cv2.IMREAD_UNCHANGED)
+                    canvas = blend_bgra(canvas, ov_back)
 
-                    if t < 3.70:
-                        # 3 stacked staggered cards above speaker cutout w/ back.out(1.7) overshoot
-                        p1 = _back_out(t / 0.42)
-                        p2 = _back_out((t - 0.12) / 0.42)
-                        p3 = _back_out((t - 0.24) / 0.42)
-                        if t >= 0.0:
-                            canvas = paste_rounded_card(canvas, cover_fit(clips["meme"].get(ufi), 600, 250), 240, int(176 + (1.0 - p1) * 70), 600, 250, radius=22, angle=-1.8)
-                        if t >= 0.12:
-                            canvas = paste_rounded_card(canvas, cover_fit(clips["tech"].get(ufi), 570, 236), 255, int(442 + (1.0 - p2) * 70), 570, 236, radius=22, angle=1.5)
-                        if t >= 0.24:
-                            canvas = paste_rounded_card(canvas, cover_fit(clips["memes"].get(ufi), 540, 224), 270, int(694 + (1.0 - p3) * 70), 540, 224, radius=22, angle=-1.0)
-                    elif 12.15 <= t < 15.15:
-                        # Live topic B-roll inside Orbit Node Ring center!
+                if t < 3.70:
+                    p1 = _back_out(t / 0.42)
+                    p2 = _back_out((t - 0.12) / 0.42)
+                    p3 = _back_out((t - 0.24) / 0.42)
+                    canvas = paste_glass_card(canvas, cover_fit(clips["meme"].get(ufi), 600, 250), 240, int(176 + (1.0 - p1) * 70), 600, 250, radius=22, angle=-1.8, accent_bgr=(252, 211, 125))
+                    if t >= 0.12:
+                        canvas = paste_glass_card(canvas, cover_fit(clips["tech"].get(ufi), 570, 236), 255, int(442 + (1.0 - p2) * 70), 570, 236, radius=22, angle=1.5, accent_bgr=(248, 190, 56))
+                    if t >= 0.24:
+                        canvas = paste_glass_card(canvas, cover_fit(clips["memes"].get(ufi), 540, 224), 270, int(694 + (1.0 - p3) * 70), 540, 224, radius=22, angle=-1.0, accent_bgr=(140, 210, 255))
+                elif 5.60 <= t < 8.15:
+                    # Subtle live thumbnail preview integrated inside amber beam slab!
+                    lt = int((t - 5.60) * FPS)
+                    canvas = paste_glass_card(canvas, cover_fit(clips["meme"].get(lt), 460, 250), 310, 594, 460, 250, radius=20, angle=-1.2, accent_bgr=(11, 158, 245))
+                elif 10.05 <= t < 15.15:
+                    lt = int((t - 10.05) * FPS)
+                    if t < 12.15:
+                        qw, qh, gap = 370, 220, 20
+                        canvas = paste_glass_card(canvas, cover_fit(clips["tech"].get(lt), qw, qh), 160, 276, qw, qh, radius=18, accent_bgr=(248, 190, 56))
+                        canvas = paste_glass_card(canvas, cover_fit(clips["news"].get(lt), qw, qh), 160 + qw + gap, 276, qw, qh, radius=18, accent_bgr=(248, 190, 56))
+                        canvas = paste_glass_card(canvas, cover_fit(clips["cricket"].get(lt), qw, qh), 160, 276 + qh + gap, qw, qh, radius=18, accent_bgr=(11, 190, 255))
+                        canvas = paste_glass_card(canvas, cover_fit(clips["memes"].get(lt), qw, qh), 160 + qw + gap, 276 + qh + gap, qw, qh, radius=18, accent_bgr=(11, 190, 255))
+                    else:
                         if t < 13.06:
-                            bfr = clips["tech"].get(int((t - 12.15) * FPS))
+                            bfr, ab = clips["tech"].get(int((t - 12.15) * FPS)), (248, 190, 56)
                         elif t < 13.64:
-                            bfr = clips["news"].get(int((t - 13.06) * FPS))
+                            bfr, ab = clips["news"].get(int((t - 13.06) * FPS)), (140, 210, 255)
                         elif t < 14.24:
-                            bfr = clips["cricket"].get(int((t - 13.64) * FPS))
+                            bfr, ab = clips["cricket"].get(int((t - 13.64) * FPS)), (11, 190, 255)
                         else:
-                            bfr = clips["memes"].get(int((t - 14.24) * FPS))
-                        canvas = paste_rounded_card(canvas, cover_fit(bfr, 440, 270), 320, 385, 440, 270, radius=20)
+                            bfr, ab = clips["memes"].get(int((t - 14.24) * FPS)), (166, 121, 242)
+                        canvas = paste_glass_card(canvas, cover_fit(bfr, 840, 440), 120, 300, 840, 440, radius=26, angle=-1.0, accent_bgr=ab)
 
-                    # Z=3: Real Person Cutout overlapping lower bezel of Z=2 cards!
-                    m600 = masks[min(ufi, len(masks) - 1)]
-                    canvas = composite_speaker_cutout(canvas, ufr, m600, ex, ey, t, zoom=zoom)
+                # Z=3 Light-Matched Dynamic Speaker Cutout (shifts +160px right inside Beat 4 Cyclorama!)
+                m600 = masks[min(ufi, len(masks) - 1)]
+                canvas = composite_speaker_cutout(canvas, ufr, m600, ex, ey, cfg, zoom=zoom, offset_x=offset_x)
 
-                # Z=4: Foreground Stamps, Dragged Badge, Cursor, Full-frame Break & Caption Pill
+                # Z=4 Foreground Accents, Left Cyclorama Proof Slabs, Finale Beacon & Adaptive Chest Captions
                 pg.evaluate("(t) => { window.__setTime(t); window.__setPass('front'); }", t)
                 png_front = pg.screenshot(type="png", omit_background=True, animations="disabled")
                 ov_front = cv2.imdecode(np.frombuffer(png_front, dtype=np.uint8), cv2.IMREAD_UNCHANGED)
@@ -993,7 +917,7 @@ def main() -> None:
                 n += 1
                 ufi += 1
                 if n % 100 == 0:
-                    print(f"[04_studio_cutout] frame {n} ({t:.1f}s) elapsed={time.time()-t0:.1f}s", flush=True)
+                    print(f"[04_living_studio] frame {n} ({t:.1f}s) elapsed={time.time()-t0:.1f}s", flush=True)
             b.close()
     finally:
         cap_user.release()
@@ -1007,8 +931,8 @@ def main() -> None:
 
     make_contact_sheet(
         OUT_MP4, OUT_SHEET,
-        [1.2, 4.4, 6.4, 8.9, 11.2, 12.6, 14.4, 16.0],
-        ["STACK CARDS", "3D FOLDER", "MACOS DRAG", "LIGHT BREAK", "STORYBOARD", "ORBIT TECH", "ORBIT MEME", "CTA PILL"],
+        [1.2, 4.4, 6.8, 9.0, 11.2, 12.6, 14.6, 16.0],
+        ["SLATE LOFT", "AMBER SLAB", "365D BEAM", "DAYLIGHT CYCLO", "CYBER 4-GRID", "CYBER TECH", "CYBER MEME", "GOLD FINALE"],
     )
     print("DONE:", json.dumps({
         "video": str(OUT_MP4),
