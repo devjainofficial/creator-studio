@@ -77,7 +77,12 @@
     "audio_denoise": "highpass=f=85,afftdn=nf=-24",
     "direct_audio_verify_hinglish": true,
     "original_ref_first": true,
-    "style_lab_notes": "references/STYLE_LAB_NOTES.md"
+    "style_lab_notes": "references/STYLE_LAB_NOTES.md",
+    "reanimate_mode_b": {
+      "probe": "scripts/ref_probe.py",
+      "easing": "scripts/ref_easing.py",
+      "compare": "scripts/ref_compare.py"
+    }
   },
   "rejects": [],
   "rules": [
@@ -158,6 +163,11 @@
       "date": "2026-12-29",
       "source": "02_cream_split_broll",
       "note": "For breaking tech news (like Meesho Dec 28), live scrolling webpage captures beat generic stock video for trust."
+    },
+    {
+      "date": "2026-12-30",
+      "source": "reanimate_mode_b",
+      "note": "Mode B reference reverse-engineering uses ref_probe.py (motion/cuts/WCAG palette), ref_easing.py (25 easings + video ROI), and ref_compare.py (MAD/SSIM verification)."
     }
   ],
   "agents": [
@@ -197,7 +207,8 @@
       "owns": [
         "Talking-head dead-air/retake cut & YuNet tracking",
         "Faceless B-roll & live news captures (fetch_broll.py)",
-        "Podcast/long-video vertical clipping (clipper.py)"
+        "Podcast/long-video vertical clipping (clipper.py)",
+        "Mode B Reanimate reference extraction & MAD/SSIM verify (ref_probe.py, ref_compare.py, ref_easing.py)"
       ]
     },
     {

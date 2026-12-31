@@ -65,6 +65,7 @@ python3 scripts/ping_dm.py test "Bhai MEESHO link bhejo"
 
 ## Existing Core Workflows (Preserved 100%)
 - **Talking-Head Raw Take Flow:** Pick a `SCRIPTED` episode on the Board → open Mobile Teleprompter → shoot one messy phone take → drop into Drive `01_RAW_INBOX` → edit via `raw-video-animator` → approve & publish.
+- **Mode B Reference Extractor Tools (MIT, Zero API Cost):** `scripts/ref_probe.py`, `scripts/ref_compare.py`, `scripts/ref_easing.py` — frame-by-frame probe, easing curve fitter, and MAD/SSIM comparison loop (see [`references/README.md`](references/README.md) & [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md)).
 - **YouTube Strategy Tools (MIT, Zero API Cost):** `scripts/swipe.py`, `scripts/title.py`, `scripts/retention.py`, `scripts/chapters.py` (see [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md)).
 - **Option B Publishing APIs:** `scripts/publish_youtube.py` (defaults safely to `private`) and `scripts/publish_instagram.py` (requires IG Creator/Business + FB Page + public HTTPS `--video-url`).
 

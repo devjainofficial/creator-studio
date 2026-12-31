@@ -24,7 +24,21 @@ references/
     └── contact_sheet.jpg
 ```
 
+## Mode B: Reverse-Engineer a New Reference Clip (`reanimate` MIT Toolkit)
+Whenever extracting a new style reference from a clip or screen recording:
+```bash
+# 1. Probe cuts, motion segments, spatial heatmap, palette + WCAG contrast & frames
+python3 scripts/ref_probe.py ref/source.mp4 /tmp/ref_probe --dump-fps 4 [--start 1.0 --end 8.0 --crop 0:180:1080:1620]
+
+# 2. Fit easing, delay & overshoot on any moving region or track.json
+python3 scripts/ref_easing.py --video ref/source.mp4 --start 0.2 --end 1.2 --roi 60:200:960:520 --metric delta
+
+# 3. Compare our rebuilt sample_output.mp4 against the reference frame-by-frame (MAD + SSIM)
+python3 scripts/ref_compare.py ref/source.mp4 references/NN_<slug>/sample_output.mp4 /tmp/ref_cmp --fps 10 [--blur-mad 2.0]
+```
+
 ## Sync to Google Drive
 ```bash
 python3 /home/antigravity/raw-video-studio/drive_sync.py sync-refs
 ```
+

@@ -69,3 +69,12 @@ Observed from YouTube's 53s transcript (`~148 words`, `~165–170 WPM`, zero jar
 7. `0:47–0:53` **History callback + open comment question**
 
 *(Contrast with rejected `ep002` draft: avoid corporate jargon like `engineering pods`, `of NMV`, `internal productivity score`, stat dumps, and AI-slop clichés.)*
+
+---
+
+## 5. Mode B Reference Extraction & Verification Loop (`reanimate` MIT Toolkit)
+Adapted from [`kunguma-vishnu/reanimate`](https://github.com/kunguma-vishnu/reanimate) (`probe.py`, `compare.py`) and [`NiazMorshed2007/reanimate`](https://github.com/NiazMorshed2007/reanimate) (`easing.ts`) under MIT License:
+1. **`scripts/ref_probe.py`:** Dissects any reference `.mp4`/`.gif`/screen-recording (supports `--start`, `--end`, `--crop` to strip phone/IG chrome) into `meta.json`, `motion.json`, `motion.png`, `heatmap.png`, `sheet.jpg`, `palette.png` (with WCAG contrast vs white/black), `frames/`, and `analysis.md`.
+2. **`scripts/ref_easing.py`:** Fits 25 named CSS/Material/GSAP cubic-bezier curves + spring overshoot across `track.json`, `gl-track.json`, JSON `--series`, or direct `--video --roi x:y:w:h` pixel tracking (`--metric delta|cx|cy|luma|area`).
+3. **`scripts/ref_compare.py`:** Measures `MAD` + `SSIM` per frame between the reference and our Playwright/ffmpeg rebuild (`report.json`, `curve.png`, `sheet.jpg` reference|render|heatmap triptychs, `worst/`). Iterate until timing and layout lock cleanly (`sanity check: same-video SSIM = 1.0, MAD = 0.0`).
+
