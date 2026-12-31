@@ -86,6 +86,32 @@
         "template": "03_newsprint_marker/reference_template.py",
         "notes": "STYLE_LAB_NOTES.md"
       }
+    },
+    {
+      "id": "04_studio_cutout_motion",
+      "name": "Studio Cutout & Dark Glass Motion",
+      "active": true,
+      "default": false,
+      "source_url": "https://drive.google.com/file/d/1HepwornRe3OEKBoK39yBwyjv0PayPENw/view",
+      "source_creator": "PYNK (stepanvfx)",
+      "added_date": "2026-12-31",
+      "aspect_ratio": "9:16",
+      "resolution": "1080x1920",
+      "fps": 30,
+      "energy": "sleek-motion",
+      "visual_density": "high (portrait cutout + floating dark-glass UI + 3D folder + orbit node ring + light break)",
+      "hook_type": "stacked perspective B-roll cards + tilted stat badge behind talking-head cutout",
+      "best_for": [
+        "AI tools, Claude/coding demos & creator workflows",
+        "messy home-wall takes upgraded to warm studio depth",
+        "high-retention motion graphics w/ full-frame editorial contrast breaks"
+      ],
+      "preview_sheet": "assets/ref_04_contact_sheet.jpg",
+      "safe_zone_note": "Keep UI motion showcase inside y=150..960 behind crown; frosted mono captions centered safely at y=1604 (above IG/YT bottom chrome).",
+      "files": {
+        "spec": "04_studio_cutout_motion/REFERENCE_SPEC.md",
+        "template": "04_studio_cutout_motion/reference_template.py"
+      }
     }
   ]
 }
