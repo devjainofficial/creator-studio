@@ -1,8 +1,8 @@
 {
   "schema_version": 2,
-  "default_reference": "03_newsprint_marker",
+  "default_reference": "06_warm_film_lab",
   "drive_folder_key": "05_STYLE_REFERENCES",
-  "matcher_notes": "Default to 03_newsprint_marker (creator's signature daylight broadsheet style). Use 01_dark_terminal_bento or 02_cream_split_broll when script pillar fits better or when requested. Always follow STYLE_LAB_NOTES.md (original-reference-first, audio-verified Hinglish, YuNet eye-line lock). Explain selection in 1 line before rendering.",
+  "matcher_notes": "Default to 06_warm_film_lab (promoted house style combining all 7 references, 10 books, motionmaxxing curves, 12fps drawn accents, and 5-layer sound). Use 03_newsprint_marker, 05_daylight_cove, 04_studio_cutout_motion, 01_dark_terminal_bento, or 02_cream_split_broll when script pillar fits better or when requested. Explain selection in 1 line before rendering.",
   "references": [
     {
       "id": "01_dark_terminal_bento",
@@ -61,9 +61,9 @@
     },
     {
       "id": "03_newsprint_marker",
-      "name": "Newsprint Marker Broadsheet (Signature Default)",
+      "name": "Newsprint Marker Broadsheet",
       "active": true,
-      "default": true,
+      "default": false,
       "source_url": "https://github.com/devjainofficial/creator-studio/blob/main/references/STYLE_LAB_NOTES.md",
       "source_creator": "Original — Creator Studio",
       "added_date": "2026-12-30",
@@ -140,31 +140,31 @@
       }
     },
     {
-      "id": "06_kinetic_3d_editorial",
-      "name": "Kinetic 3D Editorial & Spiral Type (Conviction Breathing)",
+      "id": "06_warm_film_lab",
+      "name": "Warm Film Lab House Style (Signature Default)",
       "active": true,
-      "default": false,
-      "source_url": "https://github.com/devjainofficial/creator-studio/blob/main/references/06_kinetic_3d_editorial/REFERENCE_SPEC.md",
-      "source_creator": "Original — Creator Studio (kinetic-3d-director skill)",
-      "added_date": "2026-12-31",
+      "default": true,
+      "source_url": "https://github.com/devjainofficial/creator-studio/blob/main/references/06_warm_film_lab/REFERENCE_SPEC.md",
+      "source_creator": "Original — Creator Studio (7-ref + 10-book synthesis)",
+      "added_date": "2027-01-02",
       "aspect_ratio": "9:16",
       "resolution": "1080x1920",
       "fps": 30,
-      "energy": "cinematic-3d",
-      "visual_density": "balanced (raw conviction hooks ↔ Three.js WebGL2 3D takeovers, bespoke art & live news carousels)",
-      "hook_type": "graded raw talking head w/ diagonal arc caption → live 3D torus/glass takeover + SVG spiral",
+      "energy": "cinematic-editorial",
+      "visual_density": "balanced (obsidian tungsten loft ↔ sunlit alabaster cream desk, single Signal Amber accent, 12fps hand-drawn markers)",
+      "hook_type": "reticle-lock-on optical snap + curved serif arc → strike-and-replace twist → G3 demote + T5 dip → word-slot-cycle proof desk",
       "best_for": [
-        "flagship Reels alternating raw conviction with full-screen 3D takeovers",
-        "conceptual metaphors paired with bespoke generated editorial art",
-        "news & culture receipts inside anti-halation 60-30-10 palettes",
-        "expressive SVG spiral, wave, cluster & crown-halo typography"
+        "flagship default house style for Hinglish talking-head Reels & Shorts",
+        "story-driven tech, news, sports, and year-in-review edits with real receipts",
+        "editorial contrast combining calm dark rooms with sunlit cream resets",
+        "5-layer Ric Viers cinema sound with fixed 9 dB ducking & pre-drop hush"
       ],
       "preview_sheet": "assets/ref_06_contact_sheet.jpg",
-      "safe_zone_note": "Keep SVG spiral/wave/crown paths clear of y=0..150 HUD pills and y=1660..1920 bottom UI; max 6 words per beat.",
+      "safe_zone_note": "Keep focus pill captions at y=1490 (dark) / y=1398 (cream), optical mark quiet, and raw speaker captures with ~15% crown headroom.",
       "files": {
-        "spec": "06_kinetic_3d_editorial/REFERENCE_SPEC.md",
-        "template": "06_kinetic_3d_editorial/reference_template.py",
-        "palettes": "06_kinetic_3d_editorial/palettes.json"
+        "spec": "06_warm_film_lab/REFERENCE_SPEC.md",
+        "template": "06_warm_film_lab/reference_template.py",
+        "codex": "06_warm_film_lab/MOTION_CODEX.md"
       }
     }
   ]
